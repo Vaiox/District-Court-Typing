@@ -821,3 +821,16 @@ function bindEvents() {
     renderHistoryTable();
   });
 }
+
+/**
+ * Converts Marathi eyelash-ra sequences into the Kruti Dev 055 / DevLys
+ * eyelash glyph ('ª' = Alt+0170) so words like अधिकाऱ्याचा, कर्मचाऱ्यांनी,
+ * and न्यायदंडाधिकाऱ्यांच्या render with proper Marathi 'ऱ्या'.
+ */
+function normalizeKrutiReph(str) {
+  return str
+    // 1. Convert '&;k' -> 'ª;k' (eyelash र्‍ before या)
+    .replace(/&(;k)/g, '\u00AA$1')
+    // 2. Also convert ';kZ' or ';kaZ' -> 'ª;k' / 'ª;ka'
+    .replace(/(;ka?)Z/g, '\u00AA$1');
+}
