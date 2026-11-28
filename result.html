@@ -1,0 +1,252 @@
+<!DOCTYPE html>
+<html lang="mr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Typing Test Result — Maharashtra District Court Clerk</title>
+  <link rel="stylesheet" href="style.css" />
+  <style>
+    .result-page-container {
+      max-width: 1180px;
+      margin: 1.5rem auto;
+      padding: 0 1rem 3rem;
+    }
+    .result-page-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 1rem;
+      background: #ffffff;
+      border: 1px solid #cbd5e1;
+      border-radius: 10px;
+      padding: 1.25rem 1.5rem;
+      margin-bottom: 1.25rem;
+    }
+    .result-page-actions {
+      display: flex;
+      gap: 0.75rem;
+    }
+    .result-card {
+      background: #ffffff;
+      border: 1px solid #cbd5e1;
+      border-radius: 10px;
+      padding: 1.5rem;
+      margin-bottom: 1.25rem;
+    }
+    .verdict-banner {
+      display: flex;
+      align-items: center;
+      gap: 1rem;
+      padding: 1rem 1.25rem;
+      border-radius: 8px;
+      background: #f8fafc;
+      border: 1px solid #e2e8f0;
+      margin-bottom: 1.25rem;
+    }
+    .metrics-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(165px, 1fr));
+      gap: 0.85rem;
+      margin-bottom: 1.5rem;
+    }
+    .metric-box {
+      background: #f8fafc;
+      border: 1px solid #e2e8f0;
+      border-radius: 8px;
+      padding: 0.9rem 1rem;
+      text-align: center;
+    }
+    .metric-box .metric-label {
+      display: block;
+      font-size: 0.78rem;
+      color: #64748b;
+      margin-bottom: 0.25rem;
+      font-weight: 600;
+    }
+    .metric-box .metric-value {
+      font-size: 1.45rem;
+      font-weight: 800;
+      color: #0f172a;
+    }
+    .diff-section h3,
+    .comparison-section h3 {
+      font-size: 1rem;
+      font-weight: 700;
+      margin-bottom: 0.6rem;
+      color: #1e293b;
+    }
+    .diff-review-box {
+      font-family: var(--active-kruti-font);
+      font-size: 22px;
+      line-height: 1.9;
+      background: #f8fafc;
+      border: 1px solid #cbd5e1;
+      border-radius: 8px;
+      padding: 1rem 1.25rem;
+      max-height: 280px;
+      overflow-y: auto;
+      word-break: break-word;
+    }
+    .side-by-side-review {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 1rem;
+      margin-top: 1.25rem;
+    }
+    .review-col h4 {
+      font-size: 0.88rem;
+      font-weight: 700;
+      color: #475569;
+      margin-bottom: 0.4rem;
+    }
+    .review-text-box {
+      font-family: var(--active-kruti-font);
+      font-size: 22px;
+      line-height: 1.9;
+      background: #f8fafc;
+      border: 1px solid #cbd5e1;
+      border-radius: 8px;
+      padding: 1rem 1.25rem;
+      max-height: 300px;
+      overflow-y: auto;
+      color: #0f172a;
+      word-break: break-word;
+    }
+    @media (max-width: 768px) {
+      .side-by-side-review {
+        grid-template-columns: 1fr;
+      }
+    }
+    @media print {
+      .result-page-actions {
+        display: none;
+      }
+      .diff-review-box,
+      .review-text-box {
+        max-height: none;
+        overflow: visible;
+      }
+    }
+  </style>
+</head>
+<body>
+  <main class="result-page-container">
+    <header class="result-page-header">
+      <div>
+        <h1 style="font-size: 1.35rem; margin-bottom: 0.2rem;">Maharashtra District Court Clerk — Typing Evaluation Report</h1>
+        <p id="resultPassageMeta" style="color: #64748b; font-size: 0.9rem;">Loading evaluation report...</p>
+      </div>
+      <div class="result-page-actions">
+        <button type="button" id="printReportBtn" class="btn btn-secondary">Print / Save PDF</button>
+        <a href="index.html" class="btn btn-primary" style="text-decoration: none; display: inline-flex; align-items: center;">&larr; Back to Typing Test</a>
+      </div>
+    </header>
+
+    <section class="result-card" id="reportBody">
+      <div class="verdict-banner">
+        <span id="verdictBadge" class="verdict-badge">--</span>
+        <p id="verdictFeedback" style="margin: 0; font-size: 0.95rem; color: #1e293b;"></p>
+      </div>
+
+      <div class="metrics-grid">
+        <div class="metric-box">
+          <span class="metric-label">Net Speed (Official)</span>
+          <span class="metric-value" id="resNetWpm">0.0</span>
+        </div>
+        <div class="metric-box">
+          <span class="metric-label">Gross Speed</span>
+          <span class="metric-value" id="resGrossWpm">0.0</span>
+        </div>
+        <div class="metric-box">
+          <span class="metric-label">Accuracy</span>
+          <span class="metric-value" id="resAccuracy">0.0%</span>
+        </div>
+        <div class="metric-box">
+          <span class="metric-label">Total Keystrokes</span>
+          <span class="metric-value" id="resKeystrokes">0</span>
+        </div>
+        <div class="metric-box">
+          <span class="metric-label">Full Mistakes (1.0)</span>
+          <span class="metric-value" id="resFullMistakes">0</span>
+        </div>
+        <div class="metric-box">
+          <span class="metric-label">Half Mistakes (0.5)</span>
+          <span class="metric-value" id="resHalfMistakes">0</span>
+        </div>
+      </div>
+
+      <div class="diff-section">
+        <h3>Word-by-Word Error Analysis (Red = Typed Mistake &rarr; Green = Expected)</h3>
+        <div class="diff-review-box" id="diffReviewContainer"></div>
+      </div>
+
+      <div class="comparison-section" style="margin-top: 1.5rem;">
+        <h3>Full Passage Comparison</h3>
+        <div class="side-by-side-review">
+          <div class="review-col">
+            <h4>Given Reference Passage (Original)</h4>
+            <div class="review-text-box" id="resGivenPassageBox"></div>
+          </div>
+          <div class="review-col">
+            <h4>Your Typed Passage</h4>
+            <div class="review-text-box" id="resTypedPassageBox"></div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <script>
+    'use strict';
+    document.addEventListener('DOMContentLoaded', () => {
+      // Restore active Kruti Dev font preference
+      const savedFont = localStorage.getItem('mh_court_font_pref_v1') || 'KrutiDev055';
+      document.documentElement.style.setProperty('--active-kruti-font', `'${savedFont}', sans-serif`);
+
+      const rawResult = sessionStorage.getItem('mh_court_latest_result_v1');
+      if (!rawResult) {
+        document.getElementById('resultPassageMeta').textContent = 'No recent test result found.';
+        document.getElementById('reportBody').innerHTML =
+          '<p>No active test result was found. Please <a href="index.html">return to the typing test</a> and submit a test first.</p>';
+        return;
+      }
+
+      const res = JSON.parse(rawResult);
+      document.getElementById('resultPassageMeta').textContent =
+        `${res.passageTitle} • ${res.mode} Mode (${res.durationLabel}) • ${res.date}`;
+
+      const badge = document.getElementById('verdictBadge');
+      badge.textContent = res.isPass ? 'PASS' : 'FAIL';
+      badge.className = `verdict-badge ${res.isPass ? 'pass' : 'fail'}`;
+
+      const feedback = document.getElementById('verdictFeedback');
+      if (res.isPass) {
+        feedback.textContent =
+          `Qualified! Your Net Speed (${res.netWpm.toFixed(1)} WPM) meets the 30 WPM requirement and your Error Rate (${res.errorPct.toFixed(1)}%) is within the 5% permissible limit.`;
+      } else {
+        const reasons = [];
+        if (res.netWpm < 30) {
+          reasons.push(`Net Speed is ${res.netWpm.toFixed(1)} WPM (minimum 30.0 WPM required)`);
+        }
+        if (res.errorPct > 5) {
+          reasons.push(`Error Rate is ${res.errorPct.toFixed(1)}% (maximum 5.0% allowed)`);
+        }
+        feedback.textContent = `Not Qualified: ${reasons.join(' and ')}. Focus on steady rhythm and accurate Kruti Dev matras.`;
+      }
+
+      document.getElementById('resNetWpm').textContent = res.netWpm.toFixed(1);
+      document.getElementById('resGrossWpm').textContent = res.grossWpm.toFixed(1);
+      document.getElementById('resAccuracy').textContent = `${res.accuracyPct.toFixed(1)}%`;
+      document.getElementById('resKeystrokes').textContent = res.totalKeystrokes;
+      document.getElementById('resFullMistakes').textContent = res.fullMistakes;
+      document.getElementById('resHalfMistakes').textContent = res.halfMistakes;
+      document.getElementById('diffReviewContainer').innerHTML = res.diffHtml;
+      document.getElementById('resGivenPassageBox').textContent = res.givenText || '';
+      document.getElementById('resTypedPassageBox').textContent = res.typedText || '(No text typed)';
+
+      document.getElementById('printReportBtn').addEventListener('click', () => window.print());
+    });
+  </script>
+</body>
+</html>
