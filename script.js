@@ -215,10 +215,10 @@ function selectPassage(passageId) {
  */
 function normalizeKrutiReph(str) {
   return str
-    // 1. Convert '&;k' -> '¶;k' (eyelash र्‍ before या)
-    .replace(/&(;k)/g, '\u00B6$1')
-    // 2. Also convert ';kZ' or ';kaZ' -> '¶;k' / '¶;ka'
-    .replace(/(;ka?)Z/g, '\u00B6$1');
+    // Convert '&;k' -> '¥;k' (Alt+0165 eyelash र्‍ before या)
+    .replace(/&(;k)/g, '\u00A5$1')
+    // Also convert ';kZ' or ';kaZ' -> '¥;k' / '¥;ka'
+    .replace(/(;ka?)Z/g, '\u00A5$1');
 }
 
 function sanitizeText(raw) {
