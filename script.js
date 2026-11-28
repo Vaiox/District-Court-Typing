@@ -16,7 +16,7 @@ const FALLBACK_PASSAGES = [
     category: 'Civil Procedure',
     wordCount: 318,
     krutiDevText:
-      'egkjk"Vª ftYgk U;k;ky;krhy fnok.kh dkedktkP;k fu;ekuqlkj oknhus nk[ky dsysY;k nkO;kP;k izfrfyih izfroknhl fofgr eqnrhr ctko.ks ca/kudkjd vkgs- fnok.kh izfØ;k lafgrk 1908 P;k vkns\'k Øekad ikp fu;e ,d uqlkj U;k;ky;kdMwu leUl tkjh dsY;kuarj izfroknhus uewn rkj[ksl U;k;ky;kiq<s gtj jkgwu vkiys ys[kh dFku nk[ky dj.ks vko\';d vlrs- tj izfroknh ;ksX; dkj.kkf\'kok; xSjgtj jkfgyk rj U;k;ky; ,drQhZ lquko.kh ?ks.;kpk vkns\'k ikfjr d# \'kdrs- izR;sd vtZ o dS;fQ;r ;klkscr i{kdkjkps lR;izfrKki= tksM.ks vfuok;Z vkgs- lnj izfrKki=koj l{ke vf/kdk;kZpk fdaok uksVjhpk f\'kDdk o lgh vl.ks vko\';d vlrs- izfrKki=krhy etdwj gk i{kdkjkP;k O;fDrxr ekfgrhoj fdaok fo\'oluh; lw=kaoj vk/kkfjr vlkok- [kksVs izfrKki= nk[ky dj.ks gk Hkkjrh; naM lafgrsiq<s xaHkhj xqUgk ekuysyk vkgs- nkO;krhy ewy nLr,sot fdaok R;kaP;k izekf.kr izrh ;knhlkscr U;k;ky;kr lknj djkO;kr- nLr,sotkaP;k uksan.khlkBh lgk¸;d vf/k{kd ;kaP;kdMwu rikl.kh d#u ?ks.ks vko\';d vlrs- oknh o izfroknh ;kauh lknj dsysY;k iqjkO;kaP;k vk/kkjs U;k;ky; okniz\'u fuf\'pr djrs- R;kuarj lk{khnkjkaP;k ljiarikl.kh o myVrikl.khph izfØ;k lq# gksrs- lk{khnkjkus \'kiFksroj fnysyh lk{k U;k;ky;hu vfHkys[kkoj uksanoyh tkrs- nksUgh i{kkaP;k odhykapk vafre ;qfDrokn ,sdY;kuarj U;k;/kh\'k fu.kZ; o gqdqeukek tkjh djrkr- gqdqeukE;kph izekf.kr izr feG.;klkBh i{kdkjkus fofgr ueqU;kr vtZ o U;k;ky;hu \'kqYd Hkj.ks vko\';d vlrs- ftYgk U;k;ky;kP;k fu.kZ;kfo#/n vihy nk[ky dj.;klkBh uOo fnolkaph eqnr fnysyh vlrs- lnj eqnrhr vihy nk[ky u dsY;kl gqdqeukek ctko.khph dk;Zokgh lq# djrk ;srs- U;k;ky;hu vfHkys[k o jftLVj ;kaph fu;fer rikl.kh dj.ks gh fyfidkph izkFkfed tckcnkjh vkgs- izR;sd izdj.kkrhy rkjh[k o gqdqeukek jks[kuhlh oghr Li"Vi.ks uksanoyk xsyk ikfgts- dk;kZy;hu i=O;ogkj o uksVhlk osGsoj ikBfo.ks gs U;k;nkukP;k xfrekurslkBh vR;ar egRRokps vlrs- loZ deZpk;kZauh U;k;ky;hu f\'kLr o xksiuh;rk ikG.ks ca/kudkjd vkgs-'
+      'egkjk"Vª ftYgk U;k;ky;krhy fnok.kh dkedktkP;k fu;ekuqlkj oknhus nk[ky dsysY;k nkO;kP;k izfrfyih izfroknhl fofgr eqnrhr ctko.ks ca/kudkjd vkgs- fnok.kh izfØ;k lafgrk 1908 P;k vkns\'k Øekad ikp fu;e ,d uqlkj U;k;ky;kdMwu leUl tkjh dsY;kuarj izfroknhus uewn rkj[ksl U;k;ky;kiq<s gtj jkgwu vkiys ys[kh dFku nk[ky dj.ks vko\';d vlrs- tj izfroknh ;ksX; dkj.kkf\'kok; xSjgtj jkfgyk rj U;k;ky; ,drQhZ lquko.kh ?ks.;kpk vkns\'k ikfjr d# \'kdrs- izR;sd vtZ o dS;fQ;r ;klkscr i{kdkjkps lR;izfrKki= tksM.ks vfuok;Z vkgs- lnj izfrKki=koj l{ke vf/kdk\u00DA;kpk fdaok uksVjhpk f\'kDdk o lgh vl.ks vko\';d vlrs- izfrKki=krhy etdwj gk i{kdkjkP;k O;fDrxr ekfgrhoj fdaok fo\'oluh; lw=kaoj vk/kkfjr vlkok- [kksVs izfrKki= nk[ky dj.ks gk Hkkjrh; naM lafgrsiq<s xaHkhj xqUgk ekuysyk vkgs- nkO;krhy ewy nLr,sot fdaok R;kaP;k izekf.kr izrh ;knhlkscr U;k;ky;kr lknj djkO;kr- nLr,sotkaP;k uksan.khlkBh lgk¸;d vf/k{kd ;kaPkdMwu rikl.kh d#u ?ks.ks vko\';d vlrs- oknh o izfroknh ;kauh lknj dsysY;k iqjkO;kaP;k vk/kkjs U;k;ky; okniz\'u fuf\'pr djrs- R;kuarj lk{khnkjkaP;k ljiarikl.kh o myVrikl.khph izfØ;k lq# gksrs- lk{khnkjkus \'kiFksroj fnysyh lk{k U;k;ky;hu vfHkys[kkoj uksanoyh tkrs- nksUgh i{kkaP;k odhykapk vafre ;qfDrokn ,sdY;kuarj U;k;/kh\'k fu.kZ; o gqdqeukek tkjh djrkr- gqdqeukE;kph izekf.kr izr feG.;klkBh i{kdkjkus fofgr ueqU;kr vtZ o U;k;ky;hu \'kqYd Hkj.ks vko\';d vlrs- ftYgk U;k;ky;kP;k fu.kZ;kfo#/n vihy nk[ky dj.;klkBh uOo fnolkaph eqnr fnysyh vlrs- lnj eqnrhr vihy nk[ky u dsY;kl gqdqeukek ctko.khph dk;Zokgh lq# djrk ;srs- U;k;ky;hu vfHkys[k o jftLVj ;kaph fu;fer rikl.kh dj.ks gh fyfidkph izkFkfed tckcnkjh vkgs- izR;sd izdj.kkrhy rkjh[k o gqdqeukek jks[kuhlh oghr Li"Vi.ks uksanoyk xsyk ikfgts- dk;kZy;hu i=O;ogkj o uksVhlk osGsoj ikBfo.ks gs U;k;nkukP;k xfrekurslkBh vR;ar egRRokps vlrs- loZ deZpk\u00DA;kauh U;k;ky;hu f\'kLr o xksiuh;rk ikG.ks ca/kudkjd vkgs-'
   },
   {
     id: 'mh-court-criminal-02',
@@ -24,7 +24,7 @@ const FALLBACK_PASSAGES = [
     category: 'Criminal Procedure',
     wordCount: 312,
     krutiDevText:
-      'QkStnkjh izfØ;k lafgrk 1973 P;k rjrqnhauqlkj iksfylkauh vVd dsysY;k vkjksihl pksohl rklkaP;k vkr toGP;k izFke oxZ U;k;naMkf/kdk;kZaP;k le{k gtj dj.ks ca/kudkjd vkgs- U;k;naMkf/kdkjh izFke iksfyl dksBMh fdaok U;k;ky;hu dksBMhpk vkns\'k ns.;kiwohZ vkjksihP;k oS|dh; rikl.khpk vgoky riklwu ikgrkr- tkehu ik= xqUgîke/;s vkjksihl tkehu feG.ks gk R;kpk dk;ns\'khj gDd vkgs- ijarq vtkehu ik= xqUgîke/;s U;k;ky; xqUgkps Lo#i iqjkO;kaph fLFkrh vkf.k vkjksih iGwu tk.;kph \'kD;rk fopkjkr ?ksÅu tkehu vtZ eatwj fdaok ukeatwj djrs- tkehu eatwj dsY;kuarj vkjksihus l{ke tkehunkj o fofgr jdesps eqpyds U;k;ky;kr lknj dj.ks vko\';d vlrs- tkehunkjkP;k ekyeRrsph dkxni=s o vksG[ki= ;kaph [kk=h fyfidkus djkoh- xqUgîkpk rikl iw.kZ >kY;kuarj iksfyl vf/kdkjh U;k;ky;kr vafre nks"kkjksii= nk[ky djrkr- nks"kkjksii=kr lkf{knkjkaps tckc iapukek o oS|dh; izek.ki=s lefo"V vlrkr- U;k;ky; vkjksihoj nks"kkjksi fuf\'pr d#u R;kl xqUgk dcwy vkgs fdaok ukgh gs fopkjrs- vkjksihus xqUgk ukdkjY;kl ljiarikl.kh lq# gksrs- ljdkjh vfHk;ksDrk fQ;kZnhP;k cktwus iqjkos lknj djrkr rj cpko i{kkps odhy lk{khnkjkaph myVrikl.kh ?ksrkr- laiw.kZ iqjkos uksanowu >kY;kuarj vkjksihpk tckc dye 313 uqlkj uksanoyk tkrks- U;k;ky;hu dkedktkr izR;sd lquko.khP;k osGh vkjksihph gtjh uksanfo.ks vko\';d vlrs- xSjgtj vkjksihfo#/n vVd okWjaV tkjh dj.;kps vkns\'k U;k;/kh\'k nsrkr- QkStnkjh izdj.kkaP;k uksanoghr xqUgk uacj iksfyl LVs\'kups uko o fudky Li"Vi.ks fygkok- dksBMhrhy vkjksihaP;k izdj.kkauk izkFkfedrk nsÅu R;kapk fudky Rofjr yko.ks gs U;k;ky;hu iz\'kklukps eq[; dRrO; vkgs-'
+      'QkStnkjh izfØ;k lafgrk 1973 P;k rjrqnhauqlkj iksfylkauh vVd dsysY;k vkjksihl pksohl rklkaP;k vkr toGP;k izFke oxZ U;k;naMkf/kdk\u00DA;kaP;k le{k gtj dj.ks ca/kudkjd vkgs- U;k;naMkf/kdkjh izFke iksfyl dksBMh fdaok U;k;ky;hu dksBMhpk vkns\'k ns.;kiwohZ vkjksihP;k oS|dh; rikl.khpk vgoky riklwu ikgrkr- tkehu ik= xqUgîke/;s vkjksihl tkehu feG.ks gk R;kpk dk;ns\'khj gDd vkgs- ijarq vtkehu ik= xqUgîke/;s U;k;ky; xqUgkps Lo#i iqjkO;kaph fLFkrh vkf.k vkjksih iGwu tk.;kph \'kD;rk fopkjkr ?ksÅu tkehu vtZ eatwj fdaok ukeatwj djrs- tkehu eatwj dsY;kuarj vkjksihus l{ke tkehunkj o fofgr jdesps eqpyds U;k;ky;kr lknj dj.ks vko\';d vlrs- tkehunkjkP;k ekyeRrsph dkxni=s o vksG[ki= ;kaph [kk=h fyfidkus djkoh- xqUgîkpk rikl iw.kZ >kY;kuarj iksfyl vf/kdkjh U;k;ky;kr vafre nks"kkjksii= nk[ky djrkr- nks"kkjksii=kr lkf{knkjkaps tckc iapukek o oS|dh; izek.ki=s lefo"V vlrkr- U;k;ky; vkjksihoj nks"kkjksi fuf\'pr d#u R;kl xqUgk dcwy vkgs fdaok ukgh gs fopkjrs- vkjksihus xqUgk ukdkjY;kl ljiarikl.kh lq# gksrs- ljdkjh vfHk;ksDrk fQ;kZnhP;k cktwus iqjkos lknj djrkr rj cpko i{kkps odhy lk{khnkjkaph myVrikl.kh ?ksrkr- laiw.kZ iqjkos uksanowu >kY;kuarj vkjksihpk tckc dye 313 uqlkj uksanoyk tkrks- U;k;ky;hu dkedktkr izR;sd lquko.khP;k osGh vkjksihph gtjh uksanfo.ks vko\';d vlrs- xSjgtj vkjksihfo#/n vVd okWjaV tkjh dj.;kps vkns\'k U;k;/kh\'k nsrkr- QkStnkjh izdj.kkaP;k uksanoghr xqUgk uacj iksfyl LVs\'kups uko o fudky Li"Vi.ks fygkok- dksBMhrhy vkjksihaP;k izdj.kkauk izkFkfedrk nsÅu R;kapk fudky Rofjr yko.ks gs U;k;ky;hu iz\'kklukps eq[; dRrO; vkgs-'
   },
   {
     id: 'mh-court-judgment-03',
@@ -32,7 +32,7 @@ const FALLBACK_PASSAGES = [
     category: 'Court Judgment',
     wordCount: 310,
     krutiDevText:
-      'U;k;ky;hu fudkyi= gk U;k;nkukP;k izfØ;srhy vR;ar egRRokpk nLr,sot vkgs- izR;sd fudkyi=kr izdj.kkpk laf{kIr bfrgkl nksUgh i{kkaps eqí~s okniz\'u vkf.k R;kaojhy fu"d\"kZ ;kapk Li"V mYys[k vlkok- U;k;/kh\'kkauh fudkyi=koj lgh o rkjh[k uewn dsY;kuarj R;koj U;k;ky;kpk vf/kd`r f\'kDdk ekjyk tkrks- fudkyi=kP;k izfrfyih o ewy izr ;kaph rikl.kh \'kq#ys[kdkus dkjdykZo#u djkoh- fudky >kysyh loZ izdj.ks vfHkys[k d{kkr ikBfo.;kiwohZ R;kaph oxZokjh dj.ks ca/kudkjd vkgs- vfHkys[k d{kkP;k fu;ekauqlkj dk;eLo#ih tru djkok;kps dkxni= o fofgr eqnrhuarj u"V djkok;kps dkxni= osxGs dsys tkrkr- oxZokjh i=dkr izdj.kkpk o\"kZ o fu.kZ;kph rkjh[k vpwd uewn djkoh- i{kdkjkauk izekf.kr izrhph ekx.kh dsY;kl izfrfyih foHkkxkus Rofjr izr miyC/k d#u |koh- izfrfyih fygwu >kY;kuarj R;koj [kjh izr vlk f\'kDdk o vf/kdk;kZph lgh ?ks.ks vko\';d vlrs- U;k;ky;hu eqíseky d{kkr tgkW dsysY;k oLrw o jDde ;kaph uksan eqíseky jftLVje/;s dsyh tkrs- izdj.kkpk vafre fudky ykxY;kuarj eqísekykph foYgsokV yko.;kckcr U;k;/kh\'kkaps vkns\'k ?ks.ks vko\';d vlrs- egkjk"Vª mPp U;k;ky;kP;k funsZ\'kkuqlkj loZ ftYgk U;k;ky;kae/;s lax.kdhdj.k o bZ dksVZ iz.kkyh dk;Zjr >kyh vkgs- R;keqGs izdj.kkph ln~;fLFkrh vkf.k iq<hy rkjh[k i{kdkjkauk vkWuykbZu igkrk ;srs- fyfid deZpk;kZauh njjkstP;k dkedktkph uksan la[;k iz.kkyhe/;s v|;kor Bso.ks ca/kudkjd vkgs- vpwd Vadys[ku o osGsoj dkedkt iw.kZ dj.ks gh U;k;ky;hu lsosph [kjh vksG[k vkgs-'
+      'U;k;ky;hu fudkyi= gk U;k;nkukP;k izfØ;srhy vR;ar egRRokpk nLr,sot vkgs- izR;sd fudkyi=kr izdj.kkpk laf{kIr bfrgkl nksUgh i{kkaps eqí~s okniz\'u vkf.k R;kaojhy fu"d\"kZ ;kapk Li"V mYys[k vlkok- U;k;/kh\'kkauh fudkyi=koj lgh o rkjh[k uewn dsY;kuarj R;koj U;k;ky;kpk vf/kd`r f\'kDdk ekjyk tkrks- fudkyi=kP;k izfrfyih o ewy izr ;kaph rikl.kh \'kq#ys[kdkus dkjdykZo#u djkoh- fudky >kysyh loZ izdj.ks vfHkys[k d{kkr ikBfo.;kiwohZ R;kaph oxZokjh dj.ks ca/kudkjd vkgs- vfHkys[k d{kkP;k fu;ekauqlkj dk;eLo#ih tru djkok;kps dkxni= o fofgr eqnrhuarj u"V djkok;kps dkxni= osxGs dsys tkrkr- oxZokjh i=dkr izdj.kkpk o\"kZ o fu.kZ;kph rkjh[k vpwd uewn djkoh- i{kdkjkauk izekf.kr izrhph ekx.kh dsY;kl izfrfyih foHkkxkus Rofjr izr miyC/k d#u |koh- izfrfyih fygwu >kY;kuarj R;koj [kjh izr vlk f\'kDdk o vf/kdk\u00DA;kph lgh ?ks.ks vko\';d vlrs- U;k;ky;hu eqíseky d{kkr tgkW dsysY;k oLrw o jDde ;kaph uksan eqíseky jftLVje/;s dsyh tkrs- izdj.kkpk vafre fudky ykxY;kuarj eqísekykph foYgsokV yko.;kckcr U;k;/kh\'kkaps vkns\'k ?ks.ks vko\';d vlrs- egkjk"Vª mPp U;k;ky;kP;k funsZ\'kkuqlkj loZ ftYgk U;k;ky;kae/;s lax.kdhdj.k o bZ dksVZ iz.kkyh dk;Zjr >kyh vkgs- R;keqGs izdj.kkph ln~;fLFkrh vkf.k iq<hy rkjh[k i{kdkjkauk vkWuykbZu igkrk ;srs- fyfid deZpk\u00DA;kauh njjkstP;k dkedktkph uksan la[;k iz.kkyhe/;s v|;kor Bso.ks ca/kudkjd vkgs- vpwd Vadys[ku o osGsoj dkedkt iw.kZ dj.ks gh U;k;ky;hu lsosph [kjh vksG[k vkgs-'
   }
 ];
 
@@ -212,7 +212,8 @@ function selectPassage(passageId) {
 // ============================================================================
 /**
  * Preserves all Kruti Dev ASCII and Windows-1252 Alt-code characters untouched
- * (Alt+0130..Alt+0249 such as ‘ ’ “ ” – — ª Ø Ì ¼ ½) while normalizing whitespace.
+ * (Alt+0033..Alt+0255 including Ú [Alt+0218], ª [Alt+0170], Ø [Alt+0216], etc.)
+ * while normalizing line breaks and multiple spaces.
  */
 function sanitizeText(raw) {
   return raw
@@ -571,11 +572,12 @@ function evaluateWithJsDiff(expectedText, typedText, typedWordCount) {
 }
 
 /**
- * Checks whether two words differ ONLY in punctuation marks (, - ' " . ; : ! ?)
- * In Kruti Dev 055: ',' is comma, '-' is full stop (।), '=' is hyphen, etc.
+ * Checks whether two words differ ONLY in punctuation marks.
+ * In Kruti Dev 055: ']' is comma (,), '-' is full stop (।), '\' is ?, '%' is :,
+ * and ¼ (Alt+0188) / ½ (Alt+0189) are parentheses.
  */
 function isPunctuationOnlyDiff(expectedWord, typedWord) {
-  const punctRegex = /[,\-'"\.;:!?()=]/g;
+  const punctRegex = /[\]\-\\%!.,;:'"()\u00BC\u00BD]/g;
   const strippedExp = expectedWord.replace(punctRegex, '');
   const strippedTyp = typedWord.replace(punctRegex, '');
   return strippedExp.length > 0 && strippedExp === strippedTyp;
@@ -816,45 +818,52 @@ function bindEvents() {
 }
 
 // ============================================================================
-// 10. LIVE KRUTI DEV ALT-CODE GLYPH MAP (ALT+033 TO ALT+0249)
+// 10. LIVE MARATHI KRUTI DEV ALT-CODE GLYPH MAP (ALT+0033 TO ALT+0255)
 // ============================================================================
 function renderLiveGlyphMap() {
   const grid = document.getElementById('liveGlyphGrid');
   if (!grid) return;
 
+  // Complete Windows-1252 mapping for bytes 128..159 (Alt+0128..Alt+0159)
   const win1252Map = {
-    130: 0x201a, 131: 0x0192, 132: 0x201e, 133: 0x2026, 134: 0x2020,
-    135: 0x2021, 136: 0x02c6, 137: 0x2030, 138: 0x0160, 139: 0x2039,
-    140: 0x0152, 142: 0x017d, 145: 0x2018, 146: 0x2019, 147: 0x201c,
-    148: 0x201d, 149: 0x2022, 150: 0x2013, 151: 0x2014, 152: 0x02dc,
-    153: 0x2122, 154: 0x0161, 155: 0x203a, 156: 0x0153, 158: 0x017e,
-    159: 0x0178
+    128: 0x20ac, 130: 0x201a, 131: 0x0192, 132: 0x201e, 133: 0x2026,
+    134: 0x2020, 135: 0x2021, 136: 0x02c6, 137: 0x2030, 138: 0x0160,
+    139: 0x2039, 140: 0x0152, 142: 0x017d, 145: 0x2018, 146: 0x2019,
+    147: 0x201c, 148: 0x201d, 149: 0x2022, 150: 0x2013, 151: 0x2014,
+    152: 0x02dc, 153: 0x2122, 154: 0x0161, 155: 0x203a, 156: 0x0153,
+    158: 0x017e, 159: 0x0178
   };
 
-  const altCodes = [
-    33, 34, 35, 36, 37, 38, 39, 40, 41, 42, 43, 44, 45, 46, 47,
-    58, 59, 60, 61, 62, 63, 64, 91, 92, 93, 94, 95, 96, 123, 124, 125, 126,
-    130, 131, 132, 133, 134, 135, 136, 137, 138, 139, 140,
-    145, 146, 147, 148, 150, 151, 152, 153, 155, 159,
-    161, 162, 163, 164, 165, 167, 168, 169, 170, 171, 174, 176, 177, 179,
-    180, 182, 183, 184, 186, 187, 188, 189, 190, 191, 192, 193, 195, 196,
-    197, 198, 199, 200, 201, 202, 203, 204, 205, 206, 207, 209, 210, 211,
-    212, 214, 216, 217, 220, 221, 222, 224, 225, 226, 227, 228, 229, 230,
-    231, 232, 233, 234, 235, 236, 237, 238, 239, 240, 241, 243, 244, 245,
-    246, 247, 248, 249
-  ];
+  // Highlighted Marathi-essential Alt-codes in Kruti Dev 055 / DevLys 050
+  const marathiHighlights = new Set([
+    170, // ª -> ्र (rakar, e.g., महाराष्ट्र)
+    184, // ¸ -> य् (half ya, e.g., सहाय्यक)
+    188, // ¼ -> (
+    189, // ½ -> )
+    204, // Ì -> क्क (e.g., शिक्का)
+    216, // Ø -> क्र (e.g., क्रमांक)
+    217, // Ù -> त्त (e.g., महत्त्वाचे)
+    218  // Ú -> र्‍ (Marathi eyelash ra, e.g., अधिकाऱ्याचा)
+  ]);
 
-  grid.innerHTML = altCodes
-    .map((code) => {
-      const unicodePoint = win1252Map[code] || code;
-      const ch = String.fromCharCode(unicodePoint);
-      const padded = String(code).padStart(4, '0');
-      return `
-        <div class="glyph-cell" title="Hold Alt and type ${padded} on Numpad">
-          <span class="glyph-char">${escapeHtml(ch)}</span>
-          <span class="glyph-code">Alt+${padded}</span>
-        </div>
-      `;
-    })
-    .join('');
+  // Undefined Windows-1252 control bytes (129, 141, 143, 144, 157) & soft-hyphen (173)
+  const skippedCodes = new Set([129, 141, 143, 144, 157, 173]);
+
+  const cells = [];
+  for (let code = 33; code <= 255; code++) {
+    if (skippedCodes.has(code)) continue;
+    const unicodePoint = win1252Map[code] || code;
+    const ch = String.fromCharCode(unicodePoint);
+    const padded = String(code).padStart(4, '0');
+    const highlightClass = marathiHighlights.has(code) ? ' glyph-cell-marathi' : '';
+
+    cells.push(`
+      <div class="glyph-cell${highlightClass}" title="Hold Left Alt and type ${padded} on Numpad">
+        <span class="glyph-char">${escapeHtml(ch)}</span>
+        <span class="glyph-code">Alt+${padded}</span>
+      </div>
+    `);
+  }
+
+  grid.innerHTML = cells.join('');
 }
