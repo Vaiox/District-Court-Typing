@@ -1,13 +1,15 @@
+
 /**
  * Maharashtra District Court Clerk — Marathi Typing Test Engine
  * Supports Kruti Dev 055 / 010 ASCII encoding, Numpad Alt-codes,
- * Official 30 WPM scoring rules, jsdiff error classification, and localStorage history.
+ * Official 30 WPM scoring rules, jsdiff error classification,
+ * localStorage history, and sessionStorage result reports.
  */
 
 'use strict';
 
 // ============================================================================
-// 1. BUILT-IN FALLBACK PASSAGES (Works seamlessly over file:// without server)
+// 1. BUILT-IN FALLBACK PASSAGES
 // ============================================================================
 const FALLBACK_PASSAGES = [
   {
@@ -16,7 +18,7 @@ const FALLBACK_PASSAGES = [
     category: 'Civil Procedure',
     wordCount: 318,
     krutiDevText:
-      'egkjk"Vª ftYgk U;k;ky;krhy fnok.kh dkedktkP;k fu;ekuqlkj oknhus nk[ky dsysY;k nkO;kP;k izfrfyih izfroknhl fofgr eqnrhr ctko.ks ca/kudkjd vkgs- fnok.kh izfØ;k lafgrk 1908 P;k vkns\'k Øekad ikp fu;e ,d uqlkj U;k;ky;kdMwu leUl tkjh dsY;kuarj izfroknhus uewn rkj[ksl U;k;ky;kiq<s gtj jkgwu vkiys ys[kh dFku nk[ky dj.ks vko\';d vlrs- tj izfroknh ;ksX; dkj.kkf\'kok; xSjgtj jkfgyk rj U;k;ky; ,drQhZ lquko.kh ?ks.;kpk vkns\'k ikfjr d# \'kdrs- izR;sd vtZ o dS;fQ;r ;klkscr i{kdkjkps lR;izfrKki= tksM.ks vfuok;Z vkgs- lnj izfrKki=koj l{ke vf/kdk\u00DA;kpk fdaok uksVjhpk f\'kDdk o lgh vl.ks vko\';d vlrs- izfrKki=krhy etdwj gk i{kdkjkP;k O;fDrxr ekfgrhoj fdaok fo\'oluh; lw=kaoj vk/kkfjr vlkok- [kksVs izfrKki= nk[ky dj.ks gk Hkkjrh; naM lafgrsiq<s xaHkhj xqUgk ekuysyk vkgs- nkO;krhy ewy nLr,sot fdaok R;kaP;k izekf.kr izrh ;knhlkscr U;k;ky;kr lknj djkO;kr- nLr,sotkaP;k uksan.khlkBh lgk¸;d vf/k{kd ;kaPkdMwu rikl.kh d#u ?ks.ks vko\';d vlrs- oknh o izfroknh ;kauh lknj dsysY;k iqjkO;kaP;k vk/kkjs U;k;ky; okniz\'u fuf\'pr djrs- R;kuarj lk{khnkjkaP;k ljiarikl.kh o myVrikl.khph izfØ;k lq# gksrs- lk{khnkjkus \'kiFksroj fnysyh lk{k U;k;ky;hu vfHkys[kkoj uksanoyh tkrs- nksUgh i{kkaP;k odhykapk vafre ;qfDrokn ,sdY;kuarj U;k;/kh\'k fu.kZ; o gqdqeukek tkjh djrkr- gqdqeukE;kph izekf.kr izr feG.;klkBh i{kdkjkus fofgr ueqU;kr vtZ o U;k;ky;hu \'kqYd Hkj.ks vko\';d vlrs- ftYgk U;k;ky;kP;k fu.kZ;kfo#/n vihy nk[ky dj.;klkBh uOo fnolkaph eqnr fnysyh vlrs- lnj eqnrhr vihy nk[ky u dsY;kl gqdqeukek ctko.khph dk;Zokgh lq# djrk ;srs- U;k;ky;hu vfHkys[k o jftLVj ;kaph fu;fer rikl.kh dj.ks gh fyfidkph izkFkfed tckcnkjh vkgs- izR;sd izdj.kkrhy rkjh[k o gqdqeukek jks[kuhlh oghr Li"Vi.ks uksanoyk xsyk ikfgts- dk;kZy;hu i=O;ogkj o uksVhlk osGsoj ikBfo.ks gs U;k;nkukP;k xfrekurslkBh vR;ar egRRokps vlrs- loZ deZpk\u00DA;kauh U;k;ky;hu f\'kLr o xksiuh;rk ikG.ks ca/kudkjd vkgs-'
+      'egkjk"Vª ftYgk U;k;ky;krhy fnok.kh dkedktkP;k fu;ekuqlkj oknhus nk[ky dsysY;k nkO;kP;k izfrfyih izfroknhl fofgr eqnrhr ctko.ks ca/kudkjd vkgs- fnok.kh izfØ;k lafgrk 1908 P;k vkns\'k Øekad ikp fu;e ,d uqlkj U;k;ky;kdMwu leUl tkjh dsY;kuarj izfroknhus uewn rkj[ksl U;k;ky;kiq<s gtj jkgwu vkiys ys[kh dFku nk[ky dj.ks vko\';d vlrs- tj izfroknh ;ksX; dkj.kkf\'kok; xSjgtj jkfgyk rj U;k;ky; ,drQhZ lquko.kh ?ks.;kpk vkns\'k ikfjr d# \'kdrs- izR;sd vtZ o dS;fQ;r ;klkscr i{kdkjkps lR;izfrKki= tksM.ks vfuok;Z vkgs- lnj izfrKki=koj l{ke vf/kdk\u00DA;kpk fdaok uksVjhpk f\'kDdk o lgh vl.ks vko\';d vlrs- izfrKki=krhy etdwj gk i{kdkjkP;k O;fDrxr ekfgrhoj fdaok fo\'oluh; lw=kaoj vk/kkfjr vlkok- [kksVs izfrKki= nk[ky dj.ks gk Hkkjrh; naM lafgrsiq<s xaHkhj xqUgk ekuysyk vkgs- nkO;krhy ewy nLr,sot fdaok R;kaP;k izekf.kr izrh ;knhlkscr U;k;ky;kr lknj djkO;kr- nLr,sotkaP;k uksan.khlkBh lgk¸;d vf/k{kd ;kaP;kdMwu rikl.kh d#u ?ks.ks vko\';d vlrs- oknh o izfroknh ;kauh lknj dsysY;k iqjkO;kaP;k vk/kkjs U;k;ky; okniz\'u fuf\'pr djrs- R;kuarj lk{khnkjkaP;k ljiarikl.kh o myVrikl.khph izfØ;k lq# gksrs- lk{khnkjkus \'kiFksroj fnysyh lk{k U;k;ky;hu vfHkys[kkoj uksanoyh tkrs- nksUgh i{kkaP;k odhykapk vafre ;qfDrokn ,sdY;kuarj U;k;/kh\'k fu.kZ; o gqdqeukek tkjh djrkr- gqdqeukE;kph izekf.kr izr feG.;klkBh i{kdkjkus fofgr ueqU;kr vtZ o U;k;ky;hu \'kqYd Hkj.ks vko\';d vlrs- ftYgk U;k;ky;kP;k fu.kZ;kfo#/n vihy nk[ky dj.;klkBh uOo fnolkaph eqnr fnysyh vlrs- lnj eqnrhr vihy nk[ky u dsY;kl gqdqeukek ctko.khph dk;Zokgh lq# djrk ;srs- U;k;ky;hu vfHkys[k o jftLVj ;kaph fu;fer rikl.kh dj.ks gh fyfidkph izkFkfed tckcnkjh vkgs- izR;sd izdj.kkrhy rkjh[k o gqdqeukek jks[kuhlh oghr Li"Vi.ks uksanoyk xsyk ikfgts- dk;kZy;hu i=O;ogkj o uksVhlk osGsoj ikBfo.ks gs U;k;nkukP;k xfrekurslkBh vR;ar egRRokps vlrs- loZ deZpk\u00DA;kauh U;k;ky;hu f\'kLr o xksiuh;rk ikG.ks ca/kudkjd vkgs-'
   },
   {
     id: 'mh-court-criminal-02',
@@ -37,13 +39,14 @@ const FALLBACK_PASSAGES = [
 ];
 
 // ============================================================================
-// 2. LOCALSTORAGE KEYS & APPLICATION STATE
+// 2. STORAGE KEYS & APPLICATION STATE
 // ============================================================================
 const STORAGE_KEYS = {
   CUSTOM_PASSAGES: 'mh_court_custom_passages_v1',
   HISTORY: 'mh_court_typing_history_v1',
   LAYOUT: 'mh_court_layout_pref_v1',
-  FONT: 'mh_court_font_pref_v1'
+  FONT: 'mh_court_font_pref_v1',
+  LATEST_RESULT: 'mh_court_latest_result_v1'
 };
 
 const state = {
@@ -86,25 +89,12 @@ const els = {
   historyTableBody: document.getElementById('historyTableBody'),
   clearHistoryBtn: document.getElementById('clearHistoryBtn'),
 
-  // Modals
-  resultModal: document.getElementById('resultModal'),
-  closeResultModalBtn: document.getElementById('closeResultModalBtn'),
-  retryFromModalBtn: document.getElementById('retryFromModalBtn'),
-  resultPassageMeta: document.getElementById('resultPassageMeta'),
-  verdictBadge: document.getElementById('verdictBadge'),
-  verdictFeedback: document.getElementById('verdictFeedback'),
-  resNetWpm: document.getElementById('resNetWpm'),
-  resGrossWpm: document.getElementById('resGrossWpm'),
-  resAccuracy: document.getElementById('resAccuracy'),
-  resKeystrokes: document.getElementById('resKeystrokes'),
-  resFullMistakes: document.getElementById('resFullMistakes'),
-  resHalfMistakes: document.getElementById('resHalfMistakes'),
-  diffReviewContainer: document.getElementById('diffReviewContainer'),
-
+  // Cheat Sheet Modal
   cheatSheetModal: document.getElementById('cheatSheetModal'),
   openCheatSheetBtn: document.getElementById('openCheatSheetBtn'),
   closeCheatSheetBtn: document.getElementById('closeCheatSheetBtn'),
 
+  // Custom Passage Modal
   customPassageModal: document.getElementById('customPassageModal'),
   openCustomPassageBtn: document.getElementById('openCustomPassageBtn'),
   closeCustomPassageBtn: document.getElementById('closeCustomPassageBtn'),
@@ -128,7 +118,11 @@ document.addEventListener('DOMContentLoaded', async () => {
 
 function restoreUserPreferences() {
   const savedFont = localStorage.getItem(STORAGE_KEYS.FONT) || 'KrutiDev055';
-  els.fontSelector.value = savedFont;
+
+  if (els.fontSelector) {
+    els.fontSelector.value = savedFont;
+  }
+
   applyKrutiFont(savedFont);
 
   const savedLayout = localStorage.getItem(STORAGE_KEYS.LAYOUT) || 'top-bottom';
@@ -140,48 +134,79 @@ function applyKrutiFont(fontName) {
     '--active-kruti-font',
     `'${fontName}', sans-serif`
   );
+
   localStorage.setItem(STORAGE_KEYS.FONT, fontName);
 }
 
 function applyLayoutMode(layout) {
+  if (!els.workspaceContainer) return;
+
   if (layout === 'side-by-side') {
     els.workspaceContainer.classList.remove('layout-top-bottom');
     els.workspaceContainer.classList.add('layout-side-by-side');
+
     els.layoutSideBySideBtn.classList.add('active');
     els.layoutTopBottomBtn.classList.remove('active');
   } else {
     els.workspaceContainer.classList.remove('layout-side-by-side');
     els.workspaceContainer.classList.add('layout-top-bottom');
+
     els.layoutTopBottomBtn.classList.add('active');
     els.layoutSideBySideBtn.classList.remove('active');
   }
+
   localStorage.setItem(STORAGE_KEYS.LAYOUT, layout);
 }
 
 async function loadAllPassages() {
   let basePassages = [];
+
   try {
     const response = await fetch('./passages.json', { cache: 'no-store' });
-    if (!response.ok) throw new Error('HTTP error loading passages.json');
+
+    if (!response.ok) {
+      throw new Error('HTTP error loading passages.json');
+    }
+
     basePassages = await response.json();
+
+    if (!Array.isArray(basePassages)) {
+      throw new Error('Invalid passages.json format');
+    }
   } catch (err) {
-    // Seamless fallback when opened directly via file://
+    // Fallback when opened directly via file:// or passages.json is unavailable.
     basePassages = FALLBACK_PASSAGES;
   }
 
   const customPassages = getCustomPassagesFromStorage();
+
   state.passages = [...basePassages, ...customPassages];
 
   populatePassageDropdown();
+
   if (state.passages.length > 0) {
     selectPassage(state.passages[0].id);
+  } else {
+    els.testStatusText.textContent = 'No passages are available.';
+    els.typingInput.disabled = true;
   }
 }
 
 function getCustomPassagesFromStorage() {
   try {
     const raw = localStorage.getItem(STORAGE_KEYS.CUSTOM_PASSAGES);
-    return raw ? JSON.parse(raw) : [];
+    const parsed = raw ? JSON.parse(raw) : [];
+
+    return Array.isArray(parsed)
+      ? parsed.filter(
+          (item) =>
+            item &&
+            typeof item.id === 'string' &&
+            typeof item.title === 'string' &&
+            typeof item.category === 'string' &&
+            typeof item.krutiDevText === 'string'
+        )
+      : [];
   } catch {
     return [];
   }
@@ -189,21 +214,32 @@ function getCustomPassagesFromStorage() {
 
 function populatePassageDropdown() {
   els.passageSelect.innerHTML = '';
+
   state.passages.forEach((p, idx) => {
     const opt = document.createElement('option');
+
     opt.value = p.id;
+
     const tag = p.isCustom ? '[Custom] ' : '';
+
     opt.textContent = `${idx + 1}. ${tag}${p.title} (${p.wordCount} words)`;
+
     els.passageSelect.appendChild(opt);
   });
 }
 
 function selectPassage(passageId) {
-  const found = state.passages.find((p) => p.id === passageId) || state.passages[0];
+  const found =
+    state.passages.find((p) => p.id === passageId) || state.passages[0];
+
+  if (!found) return;
+
   state.currentPassage = found;
+
   els.passageSelect.value = found.id;
   els.passageTitleDisplay.textContent = found.title;
   els.passageCategoryDisplay.textContent = found.category;
+
   resetTestState();
 }
 
@@ -211,12 +247,11 @@ function selectPassage(passageId) {
 // 5. SANITIZATION & REFERENCE WORD RENDERING
 // ============================================================================
 /**
- * Preserves all Kruti Dev ASCII and Windows-1252 Alt-code characters untouched
- * (Alt+0033..Alt+0255 including Ú [Alt+0218], ª [Alt+0170], Ø [Alt+0216], etc.)
- * while normalizing line breaks and multiple spaces.
+ * Preserves Kruti Dev ASCII and Windows-1252 Alt-code characters.
+ * Normalizes line breaks, tabs, repeated spaces, and leading/trailing spaces.
  */
 function sanitizeText(raw) {
-  return raw
+  return String(raw ?? '')
     .replace(/[\r\n\t]+/g, ' ')
     .replace(/ {2,}/g, ' ')
     .trim();
@@ -224,23 +259,33 @@ function sanitizeText(raw) {
 
 function renderReferencePassage() {
   const cleanPassage = sanitizeText(state.currentPassage.krutiDevText);
-  state.referenceWords = cleanPassage.split(' ');
+
+  state.referenceWords = cleanPassage
+    ? cleanPassage.split(' ')
+    : [];
 
   els.passageDisplay.innerHTML = '';
+
   const fragment = document.createDocumentFragment();
 
   state.referenceWords.forEach((word, index) => {
     const span = document.createElement('span');
+
     span.className = 'word-token';
     span.dataset.index = index;
     span.textContent = word;
-    if (index === 0) span.classList.add('active-word');
+
+    if (index === 0) {
+      span.classList.add('active-word');
+    }
+
     fragment.appendChild(span);
     fragment.appendChild(document.createTextNode(' '));
   });
 
   els.passageDisplay.appendChild(fragment);
   els.passageDisplay.scrollTop = 0;
+
   els.liveWordCount.textContent = `0 / ${state.referenceWords.length}`;
 }
 
@@ -249,10 +294,18 @@ function renderReferencePassage() {
 // ============================================================================
 function resetTestState() {
   clearInterval(state.timerInterval);
+
   state.timerInterval = null;
   state.isRunning = false;
   state.isFinished = false;
   state.startTimeMs = null;
+
+  // A new or reset attempt must not accidentally reuse the previous report.
+  try {
+    sessionStorage.removeItem(STORAGE_KEYS.LATEST_RESULT);
+  } catch {
+    // The typing test can still operate if sessionStorage is unavailable.
+  }
 
   state.durationSeconds = parseInt(els.durationSelect.value, 10) || 600;
   state.remainingSeconds = state.durationSeconds;
@@ -264,19 +317,26 @@ function resetTestState() {
 
   els.typingInput.value = '';
   els.typingInput.disabled = false;
+
   renderReferencePassage();
+
   els.typingInput.focus();
 }
 
 function startCountdownTimer() {
   if (state.isRunning || state.isFinished) return;
+
   state.isRunning = true;
   state.startTimeMs = Date.now();
+
   els.testStatusText.textContent = 'Test in progress...';
 
   state.timerInterval = setInterval(() => {
     state.remainingSeconds -= 1;
-    els.timerDisplay.textContent = formatTime(Math.max(0, state.remainingSeconds));
+
+    els.timerDisplay.textContent = formatTime(
+      Math.max(0, state.remainingSeconds)
+    );
 
     if (state.remainingSeconds <= 30) {
       els.timerBox.classList.add('timer-warning');
@@ -291,13 +351,17 @@ function startCountdownTimer() {
 function formatTime(totalSec) {
   const mins = Math.floor(totalSec / 60);
   const secs = totalSec % 60;
+
   return `${String(mins).padStart(2, '0')}:${String(secs).padStart(2, '0')}`;
 }
 
 function updateNumLockBadge(e) {
-  if (typeof e.getModifierState !== 'function') return;
+  if (!e || typeof e.getModifierState !== 'function') return;
+
   const isNumLockOn = e.getModifierState('NumLock');
+
   els.numlockBadge.classList.remove('numlock-on', 'numlock-off');
+
   if (isNumLockOn) {
     els.numlockBadge.classList.add('numlock-on');
     els.numlockText.textContent = 'NumLock: ON';
@@ -315,33 +379,43 @@ function handleTypingKeydown(e) {
     return;
   }
 
-  // Block Tab, Enter, Cut, Copy, Paste, Undo
+  // Block Tab, Enter, Cut, Copy, Paste, Undo.
   if (e.key === 'Tab' || e.key === 'Enter') {
     e.preventDefault();
     return;
   }
 
-  if ((e.ctrlKey || e.metaKey) && ['v', 'c', 'x', 'z', 'y', 'a'].includes(e.key.toLowerCase())) {
+  if (
+    (e.ctrlKey || e.metaKey) &&
+    ['v', 'c', 'x', 'z', 'y', 'a'].includes(e.key.toLowerCase())
+  ) {
     e.preventDefault();
     return;
   }
 
-  // Block arrow keys & Home/End so candidate types forward sequentially
-  if (['ArrowLeft', 'ArrowRight', 'ArrowUp', 'ArrowDown', 'Home', 'End'].includes(e.key)) {
+  // Block arrow keys and Home/End so typing proceeds sequentially.
+  if (
+    ['ArrowLeft', 'ArrowRight', 'ArrowUp', 'ArrowDown', 'Home', 'End'].includes(
+      e.key
+    )
+  ) {
     e.preventDefault();
     return;
   }
 
-  // Enforce Backspace Rules
+  // Enforce Backspace rules.
   if (e.key === 'Backspace') {
     const rule = els.backspaceSelect.value;
+
     if (rule === 'disabled') {
       e.preventDefault();
       return;
     }
+
     if (rule === 'current-word') {
       const val = els.typingInput.value;
-      // If the last character is a space, the previous word is locked
+
+      // If the last character is a space, the previous word is locked.
       if (val.endsWith(' ')) {
         e.preventDefault();
         return;
@@ -349,8 +423,14 @@ function handleTypingKeydown(e) {
     }
   }
 
-  // Start timer on the first printable key or Alt-code Numpad press
-  if (!state.isRunning && e.key !== 'Shift' && e.key !== 'Control' && e.key !== 'Alt' && e.key !== 'NumLock') {
+  // Start timer on the first printable key or Alt-code Numpad press.
+  if (
+    !state.isRunning &&
+    e.key !== 'Shift' &&
+    e.key !== 'Control' &&
+    e.key !== 'Alt' &&
+    e.key !== 'NumLock'
+  ) {
     startCountdownTimer();
   }
 }
@@ -358,28 +438,46 @@ function handleTypingKeydown(e) {
 function handleTypingInput() {
   if (state.isFinished) return;
 
-  // Strip any accidental newlines if injected by OS/IME
-  if (els.typingInput.value.includes('\n') || els.typingInput.value.includes('\r')) {
+  // Strip accidental newlines if injected by OS/IME.
+  if (
+    els.typingInput.value.includes('\n') ||
+    els.typingInput.value.includes('\r')
+  ) {
     els.typingInput.value = els.typingInput.value.replace(/[\r\n]+/g, ' ');
   }
 
   const rawValue = els.typingInput.value;
+
   els.liveKeystrokes.textContent = rawValue.length;
 
   const isPracticeMode = els.modeSelect.value === 'practice';
   const endsWithSpace = rawValue.endsWith(' ');
   const trimmed = rawValue.trim();
-  const typedWords = trimmed.length > 0 ? trimmed.split(/\s+/) : [];
 
-  // Active word index advances as soon as candidate presses spacebar
-  const activeIdx = endsWithSpace ? typedWords.length : Math.max(0, typedWords.length - 1);
-  const completedCount = endsWithSpace ? typedWords.length : Math.max(0, typedWords.length - 1);
+  const typedWords = trimmed.length > 0
+    ? trimmed.split(/\s+/)
+    : [];
 
-  els.liveWordCount.textContent = `${Math.min(typedWords.length, state.referenceWords.length)} / ${state.referenceWords.length}`;
+  // Active word index advances as soon as the candidate presses Space.
+  const activeIdx = endsWithSpace
+    ? typedWords.length
+    : Math.max(0, typedWords.length - 1);
+
+  const completedCount = endsWithSpace
+    ? typedWords.length
+    : Math.max(0, typedWords.length - 1);
+
+  els.liveWordCount.textContent =
+    `${Math.min(typedWords.length, state.referenceWords.length)} / ${state.referenceWords.length}`;
 
   const wordSpans = els.passageDisplay.querySelectorAll('.word-token');
+
   wordSpans.forEach((span, idx) => {
-    span.classList.remove('active-word', 'correct-word', 'incorrect-word');
+    span.classList.remove(
+      'active-word',
+      'correct-word',
+      'incorrect-word'
+    );
 
     if (idx === activeIdx) {
       span.classList.add('active-word');
@@ -389,6 +487,7 @@ function handleTypingInput() {
     if (isPracticeMode && idx < completedCount) {
       const expected = state.referenceWords[idx];
       const actual = typedWords[idx];
+
       if (actual === expected) {
         span.classList.add('correct-word');
       } else {
@@ -397,16 +496,26 @@ function handleTypingInput() {
     }
   });
 
-  // Auto-submit if user finishes typing the entire passage
-  if (endsWithSpace && typedWords.length >= state.referenceWords.length) {
+  // Auto-submit if the entire passage has been typed.
+  if (
+    endsWithSpace &&
+    typedWords.length >= state.referenceWords.length &&
+    state.referenceWords.length > 0
+  ) {
     finishTest(false);
   }
 }
 
 function scrollActiveWordIntoView(activeSpan) {
   const container = els.passageDisplay;
+
   const spanTop = activeSpan.offsetTop - container.offsetTop;
-  const targetScroll = spanTop - container.clientHeight / 2 + activeSpan.offsetHeight / 2;
+
+  const targetScroll =
+    spanTop -
+    container.clientHeight / 2 +
+    activeSpan.offsetHeight / 2;
+
   container.scrollTo({
     top: Math.max(0, targetScroll),
     behavior: 'smooth'
@@ -414,48 +523,100 @@ function scrollActiveWordIntoView(activeSpan) {
 }
 
 // ============================================================================
-// 7. FOOLPROOF JSDIFF ERROR COUNTING & OFFICIAL WPM SCORING ENGINE
+// 7. RESULT GENERATION & EXISTING SCORING FORMULAS
 // ============================================================================
 function finishTest(isTimeUp = false) {
   if (state.isFinished) return;
+
   clearInterval(state.timerInterval);
+
+  state.timerInterval = null;
   state.isRunning = false;
   state.isFinished = true;
+
   els.typingInput.disabled = true;
-  els.testStatusText.textContent = isTimeUp ? 'Time Expired — Evaluated' : 'Submitted — Evaluated';
+
+  els.testStatusText.textContent = isTimeUp
+    ? 'Time Expired — Evaluated'
+    : 'Submitted — Evaluated';
 
   const elapsedSeconds = isTimeUp
     ? state.durationSeconds
     : Math.max(1, state.durationSeconds - state.remainingSeconds);
+
   const elapsedMinutes = elapsedSeconds / 60;
 
   const rawTypedText = els.typingInput.value;
   const totalKeystrokes = rawTypedText.length;
 
   const cleanTypedText = sanitizeText(rawTypedText);
-  const typedWords = cleanTypedText.length > 0 ? cleanTypedText.split(' ') : [];
 
-  // Untyped-Tail Cutoff: Slice reference words up to last typed word index
-  const cutoffLength = Math.min(state.referenceWords.length, typedWords.length);
-  const slicedReferenceWords = state.referenceWords.slice(0, cutoffLength);
+  const typedWords = cleanTypedText.length > 0
+    ? cleanTypedText.split(' ')
+    : [];
+
+  /*
+   * Existing Untyped-Tail Cutoff:
+   * The scoring comparison remains limited to the reference words up to
+   * the number of words typed. This preserves your existing scoring logic.
+   */
+  const cutoffLength = Math.min(
+    state.referenceWords.length,
+    typedWords.length
+  );
+
+  const slicedReferenceWords = state.referenceWords.slice(
+    0,
+    cutoffLength
+  );
 
   const slicedRefText = slicedReferenceWords.join(' ');
-  const evaluation = evaluateWithJsDiff(slicedRefText, cleanTypedText, typedWords.length);
 
-  // Official Maharashtra District Court WPM Formulas
+  const evaluation = evaluateWithJsDiff(
+    slicedRefText,
+    cleanTypedText,
+    typedWords.length
+  );
+
+  // Existing Maharashtra District Court WPM formulas.
   const grossWpm = (totalKeystrokes / 5) / elapsedMinutes;
-  const totalPenalty = evaluation.fullMistakes * 1.0 + evaluation.halfMistakes * 0.5;
-  const netWpm = Math.max(0, grossWpm - totalPenalty / elapsedMinutes);
+
+  const totalPenalty =
+    evaluation.fullMistakes * 1.0 +
+    evaluation.halfMistakes * 0.5;
+
+  const netWpm = Math.max(
+    0,
+    grossWpm - totalPenalty / elapsedMinutes
+  );
 
   const totalTypedWords = Math.max(1, typedWords.length);
-  const rawAccuracy = ((totalTypedWords - totalPenalty) / totalTypedWords) * 100;
-  const accuracyPct = Math.max(0, Math.min(100, rawAccuracy));
+
+  const rawAccuracy =
+    ((totalTypedWords - totalPenalty) / totalTypedWords) * 100;
+
+  const accuracyPct = Math.max(
+    0,
+    Math.min(100, rawAccuracy)
+  );
+
   const errorPct = 100 - accuracyPct;
 
-  // Qualifying Criteria: Net WPM >= 30 AND Error % <= 5%
-  const isPass = netWpm >= 30 && errorPct <= 5 && typedWords.length > 0;
+  // Existing qualifying criteria: Net WPM >= 30 AND Error % <= 5%.
+  const isPass =
+    netWpm >= 30 &&
+    errorPct <= 5 &&
+    typedWords.length > 0;
+
+  const referenceText = sanitizeText(
+    state.currentPassage.krutiDevText
+  );
 
   const resultSummary = {
+    version: 1,
+
+    savedAt: new Date().toISOString(),
+
     date: new Date().toLocaleString('en-IN', {
       day: '2-digit',
       month: 'short',
@@ -463,57 +624,138 @@ function finishTest(isTimeUp = false) {
       hour: '2-digit',
       minute: '2-digit'
     }),
+
     passageTitle: state.currentPassage.title,
-    mode: els.modeSelect.value === 'exam' ? 'Exam' : 'Practice',
+    passageCategory: state.currentPassage.category,
+
+    mode: els.modeSelect.value === 'exam'
+      ? 'Exam'
+      : 'Practice',
+
     durationLabel: `${Math.round(state.durationSeconds / 60)}m`,
+    durationSeconds: state.durationSeconds,
+    elapsedSeconds,
+
     grossWpm: Number(grossWpm.toFixed(2)),
     netWpm: Number(netWpm.toFixed(2)),
     accuracyPct: Number(accuracyPct.toFixed(2)),
     errorPct: Number(errorPct.toFixed(2)),
+
     totalKeystrokes,
+
     fullMistakes: evaluation.fullMistakes,
     halfMistakes: evaluation.halfMistakes,
+
     isPass,
-    diffHtml: evaluation.diffHtml
+
+    // Complete text for the separate report page.
+    givenText: referenceText,
+    typedText: rawTypedText,
+
+    // Existing evaluated comparison, preserving the original scoring scope.
+    diffHtml: evaluation.diffHtml,
+
+    // Additional information explaining the comparison scope.
+    comparedWordCount: cutoffLength,
+    referenceWordCount: state.referenceWords.length,
+    typedWordCount: typedWords.length
   };
 
+  // Save the compact attempt in permanent localStorage history.
   saveHistoryAttempt(resultSummary);
   renderHistoryTable();
-  showScorecardModal(resultSummary);
+
+  // Transfer the complete report data to result.html using sessionStorage.
+  openResultReport(resultSummary);
 }
 
 /**
- * Classifies mismatches using jsdiff (Diff.diffWords) into:
- * - Full Mistakes (1.0): Omitted words, Extra/added words, or Misspelled words
- * - Half Mistakes (0.5): Punctuation-only differences or spacing mistakes
+ * Saves the complete report in the current tab's sessionStorage,
+ * then navigates to result.html.
+ */
+function openResultReport(resultSummary) {
+  try {
+    sessionStorage.setItem(
+      STORAGE_KEYS.LATEST_RESULT,
+      JSON.stringify(resultSummary)
+    );
+
+    // Navigate only after sessionStorage confirms the save succeeded.
+    window.location.assign('./result.html');
+  } catch (error) {
+    console.error('Unable to save the test report:', error);
+
+    els.testStatusText.textContent =
+      'Test evaluated, but the report could not be saved. Please check browser storage and try again.';
+
+    alert(
+      'Your test has been evaluated and saved in history, but the complete report could not be opened because browser session storage is unavailable or full.'
+    );
+  }
+}
+
+// ============================================================================
+// 8. JSDIFF ERROR CLASSIFICATION
+// ============================================================================
+/**
+ * Classifies mismatches using jsdiff (Diff.diffWords):
+ *
+ * Full Mistakes (1.0):
+ * - Omitted words
+ * - Extra/added words
+ * - Misspelled words
+ *
+ * Half Mistakes (0.5):
+ * - Punctuation-only differences
+ * - Spacing mistakes
  */
 function evaluateWithJsDiff(expectedText, typedText, typedWordCount) {
   if (typedWordCount === 0) {
     return {
       fullMistakes: 0,
       halfMistakes: 0,
-      diffHtml: '<span class="diff-omitted">No text was typed during this session.</span>'
+      diffHtml:
+        '<span class="diff-omitted">No text was typed during this session.</span>'
     };
   }
 
   if (typeof Diff === 'undefined') {
-    return fallbackWordDiff(expectedText.split(' '), typedText.split(' '));
+    return fallbackWordDiff(
+      expectedText ? expectedText.split(' ') : [],
+      typedText ? typedText.split(' ') : []
+    );
   }
 
   const diffParts = Diff.diffWords(expectedText, typedText);
+
   let fullMistakes = 0;
   let halfMistakes = 0;
-  let htmlParts = [];
+
+  const htmlParts = [];
 
   for (let i = 0; i < diffParts.length; i++) {
     const part = diffParts[i];
 
-    if (part.removed && i + 1 < diffParts.length && diffParts[i + 1].added) {
+    if (
+      part.removed &&
+      i + 1 < diffParts.length &&
+      diffParts[i + 1].added
+    ) {
       const nextPart = diffParts[i + 1];
-      const expectedTokens = part.value.trim() ? part.value.trim().split(/\s+/) : [];
-      const typedTokens = nextPart.value.trim() ? nextPart.value.trim().split(/\s+/) : [];
 
-      const maxLen = Math.max(expectedTokens.length, typedTokens.length);
+      const expectedTokens = part.value.trim()
+        ? part.value.trim().split(/\s+/)
+        : [];
+
+      const typedTokens = nextPart.value.trim()
+        ? nextPart.value.trim().split(/\s+/)
+        : [];
+
+      const maxLen = Math.max(
+        expectedTokens.length,
+        typedTokens.length
+      );
+
       for (let k = 0; k < maxLen; k++) {
         const expW = expectedTokens[k];
         const typW = typedTokens[k];
@@ -524,42 +766,67 @@ function evaluateWithJsDiff(expectedText, typedText, typedWordCount) {
           } else {
             fullMistakes += 1;
           }
+
           htmlParts.push(
             `<span class="diff-mismatch" title="Mistake"><span class="diff-typed-bad">${escapeHtml(typW)}</span><span class="diff-arrow">&rarr;</span><span class="diff-expected-good">${escapeHtml(expW)}</span></span>`
           );
         } else if (expW && !typW) {
           fullMistakes += 1;
-          htmlParts.push(`<span class="diff-omitted" title="Omitted Word">${escapeHtml(expW)}</span>`);
+
+          htmlParts.push(
+            `<span class="diff-omitted" title="Omitted Word">${escapeHtml(expW)}</span>`
+          );
         } else if (!expW && typW) {
           fullMistakes += 1;
-          htmlParts.push(`<span class="diff-extra" title="Extra Word">${escapeHtml(typW)}</span>`);
+
+          htmlParts.push(
+            `<span class="diff-extra" title="Extra Word">${escapeHtml(typW)}</span>`
+          );
         }
       }
+
       i++;
     } else if (part.removed) {
-      const tokens = part.value.trim() ? part.value.trim().split(/\s+/) : [];
+      const tokens = part.value.trim()
+        ? part.value.trim().split(/\s+/)
+        : [];
+
       if (tokens.length === 0) {
         halfMistakes += 1;
       } else {
         tokens.forEach((w) => {
           fullMistakes += 1;
-          htmlParts.push(`<span class="diff-omitted" title="Omitted Word">${escapeHtml(w)}</span>`);
+
+          htmlParts.push(
+            `<span class="diff-omitted" title="Omitted Word">${escapeHtml(w)}</span>`
+          );
         });
       }
     } else if (part.added) {
-      const tokens = part.value.trim() ? part.value.trim().split(/\s+/) : [];
+      const tokens = part.value.trim()
+        ? part.value.trim().split(/\s+/)
+        : [];
+
       if (tokens.length === 0) {
         halfMistakes += 1;
       } else {
         tokens.forEach((w) => {
           fullMistakes += 1;
-          htmlParts.push(`<span class="diff-extra" title="Extra Word">${escapeHtml(w)}</span>`);
+
+          htmlParts.push(
+            `<span class="diff-extra" title="Extra Word">${escapeHtml(w)}</span>`
+          );
         });
       }
     } else {
-      const tokens = part.value.trim() ? part.value.trim().split(/\s+/) : [];
+      const tokens = part.value.trim()
+        ? part.value.trim().split(/\s+/)
+        : [];
+
       tokens.forEach((w) => {
-        htmlParts.push(`<span class="diff-correct">${escapeHtml(w)}</span>`);
+        htmlParts.push(
+          `<span class="diff-correct">${escapeHtml(w)}</span>`
+        );
       });
     }
   }
@@ -573,87 +840,82 @@ function evaluateWithJsDiff(expectedText, typedText, typedWordCount) {
 
 /**
  * Checks whether two words differ ONLY in punctuation marks.
- * In Kruti Dev 055: ']' is comma (,), '-' is full stop (।), '\' is ?, '%' is :,
- * and ¼ (Alt+0188) / ½ (Alt+0189) are parentheses.
  */
 function isPunctuationOnlyDiff(expectedWord, typedWord) {
   const punctRegex = /[\]\-\\%!.,;:'"()\u00BC\u00BD]/g;
+
   const strippedExp = expectedWord.replace(punctRegex, '');
   const strippedTyp = typedWord.replace(punctRegex, '');
-  return strippedExp.length > 0 && strippedExp === strippedTyp;
+
+  return (
+    strippedExp.length > 0 &&
+    strippedExp === strippedTyp
+  );
 }
 
 function fallbackWordDiff(expWords, typWords) {
   let fullMistakes = 0;
   let halfMistakes = 0;
+
   const htmlParts = [];
+
   const len = Math.max(expWords.length, typWords.length);
 
   for (let i = 0; i < len; i++) {
     const e = expWords[i];
     const t = typWords[i];
+
     if (e === t) {
-      htmlParts.push(`<span class="diff-correct">${escapeHtml(e)}</span>`);
+      htmlParts.push(
+        `<span class="diff-correct">${escapeHtml(e)}</span>`
+      );
     } else if (e && t) {
-      if (isPunctuationOnlyDiff(e, t)) halfMistakes += 1;
-      else fullMistakes += 1;
+      if (isPunctuationOnlyDiff(e, t)) {
+        halfMistakes += 1;
+      } else {
+        fullMistakes += 1;
+      }
+
       htmlParts.push(
         `<span class="diff-mismatch"><span class="diff-typed-bad">${escapeHtml(t)}</span><span class="diff-arrow">&rarr;</span><span class="diff-expected-good">${escapeHtml(e)}</span></span>`
       );
     } else if (e) {
       fullMistakes += 1;
-      htmlParts.push(`<span class="diff-omitted">${escapeHtml(e)}</span>`);
+
+      htmlParts.push(
+        `<span class="diff-omitted">${escapeHtml(e)}</span>`
+      );
     } else if (t) {
       fullMistakes += 1;
-      htmlParts.push(`<span class="diff-extra">${escapeHtml(t)}</span>`);
+
+      htmlParts.push(
+        `<span class="diff-extra">${escapeHtml(t)}</span>`
+      );
     }
   }
-  return { fullMistakes, halfMistakes, diffHtml: htmlParts.join(' ') };
+
+  return {
+    fullMistakes,
+    halfMistakes,
+    diffHtml: htmlParts.join(' ')
+  };
 }
 
 function escapeHtml(str) {
-  return str
+  return String(str ?? '')
     .replace(/&/g, '&amp;')
     .replace(/</g, '&lt;')
     .replace(/>/g, '&gt;')
-    .replace(/"/g, '&quot;');
+    .replace(/"/g, '&quot;')
+    .replace(/'/g, '&#39;');
 }
 
 // ============================================================================
-// 8. SCORECARD MODAL & LOCALSTORAGE HISTORY (LAST 15 ATTEMPTS)
+// 9. LOCALSTORAGE HISTORY (LAST 15 ATTEMPTS)
 // ============================================================================
-function showScorecardModal(res) {
-  els.resultPassageMeta.textContent = `${res.passageTitle} • ${res.mode} Mode (${res.durationLabel})`;
-  els.resNetWpm.textContent = res.netWpm.toFixed(1);
-  els.resGrossWpm.textContent = res.grossWpm.toFixed(1);
-  els.resAccuracy.textContent = `${res.accuracyPct.toFixed(1)}%`;
-  els.resKeystrokes.textContent = res.totalKeystrokes;
-  els.resFullMistakes.textContent = res.fullMistakes;
-  els.resHalfMistakes.textContent = res.halfMistakes;
-  els.diffReviewContainer.innerHTML = res.diffHtml;
-
-  els.verdictBadge.textContent = res.isPass ? 'PASS' : 'FAIL';
-  els.verdictBadge.className = `verdict-badge ${res.isPass ? 'pass' : 'fail'}`;
-
-  if (res.isPass) {
-    els.verdictFeedback.textContent =
-      `Qualified! Your Net Speed (${res.netWpm.toFixed(1)} WPM) meets the 30 WPM requirement and your Error Rate (${res.errorPct.toFixed(1)}%) is within the 5% permissible limit.`;
-  } else {
-    const reasons = [];
-    if (res.netWpm < 30) {
-      reasons.push(`Net Speed is ${res.netWpm.toFixed(1)} WPM (minimum 30.0 WPM required)`);
-    }
-    if (res.errorPct > 5) {
-      reasons.push(`Error Rate is ${res.errorPct.toFixed(1)}% (maximum 5.0% allowed)`);
-    }
-    els.verdictFeedback.textContent = `Not Qualified: ${reasons.join(' and ')}. Focus on steady rhythm and accurate Kruti Dev matras.`;
-  }
-
-  els.resultModal.hidden = false;
-}
-
 function saveHistoryAttempt(record) {
   const history = getHistoryFromStorage();
+
   const compactRecord = {
     date: record.date,
     passageTitle: record.passageTitle,
@@ -668,14 +930,28 @@ function saveHistoryAttempt(record) {
   };
 
   history.unshift(compactRecord);
+
   const trimmed = history.slice(0, 15);
-  localStorage.setItem(STORAGE_KEYS.HISTORY, JSON.stringify(trimmed));
+
+  try {
+    localStorage.setItem(
+      STORAGE_KEYS.HISTORY,
+      JSON.stringify(trimmed)
+    );
+  } catch (error) {
+    console.error('Unable to save typing history:', error);
+  }
 }
 
 function getHistoryFromStorage() {
   try {
     const raw = localStorage.getItem(STORAGE_KEYS.HISTORY);
-    return raw ? JSON.parse(raw) : [];
+
+    if (!raw) return [];
+
+    const parsed = JSON.parse(raw);
+
+    return Array.isArray(parsed) ? parsed : [];
   } catch {
     return [];
   }
@@ -683,112 +959,165 @@ function getHistoryFromStorage() {
 
 function renderHistoryTable() {
   const history = getHistoryFromStorage();
+
   if (history.length === 0) {
     els.historyTableBody.innerHTML =
       '<tr><td colspan="9" class="empty-row">No tests completed yet. Complete a test to record your progress.</td></tr>';
+
     return;
   }
 
   els.historyTableBody.innerHTML = history
-    .map(
-      (item) => `
-      <tr>
-        <td>${escapeHtml(item.date)}</td>
-        <td>${escapeHtml(item.passageTitle)}</td>
-        <td>${escapeHtml(item.mode)}</td>
-        <td>${escapeHtml(item.durationLabel)}</td>
-        <td>${item.grossWpm.toFixed(1)}</td>
-        <td><strong>${item.netWpm.toFixed(1)}</strong></td>
-        <td>${item.accuracyPct.toFixed(1)}%</td>
-        <td>${item.fullMistakes}F / ${item.halfMistakes}H</td>
-        <td><span class="${item.isPass ? 'badge-pass' : 'badge-fail'}">${item.isPass ? 'PASS' : 'FAIL'}</span></td>
-      </tr>
-    `
-    )
+    .map((item) => {
+      const grossWpm = Number(item.grossWpm);
+      const netWpm = Number(item.netWpm);
+      const accuracyPct = Number(item.accuracyPct);
+      const fullMistakes = Number(item.fullMistakes);
+      const halfMistakes = Number(item.halfMistakes);
+
+      const safeGrossWpm = Number.isFinite(grossWpm)
+        ? grossWpm.toFixed(1)
+        : '0.0';
+
+      const safeNetWpm = Number.isFinite(netWpm)
+        ? netWpm.toFixed(1)
+        : '0.0';
+
+      const safeAccuracy = Number.isFinite(accuracyPct)
+        ? accuracyPct.toFixed(1)
+        : '0.0';
+
+      const safeFullMistakes = Number.isFinite(fullMistakes)
+        ? fullMistakes
+        : 0;
+
+      const safeHalfMistakes = Number.isFinite(halfMistakes)
+        ? halfMistakes
+        : 0;
+
+      const passed = item.isPass === true;
+
+      return `
+        <tr>
+          <td>${escapeHtml(item.date)}</td>
+          <td>${escapeHtml(item.passageTitle)}</td>
+          <td>${escapeHtml(item.mode)}</td>
+          <td>${escapeHtml(item.durationLabel)}</td>
+          <td>${safeGrossWpm}</td>
+          <td><strong>${safeNetWpm}</strong></td>
+          <td>${safeAccuracy}%</td>
+          <td>${safeFullMistakes}F / ${safeHalfMistakes}H</td>
+          <td>
+            <span class="${passed ? 'badge-pass' : 'badge-fail'}">
+              ${passed ? 'PASS' : 'FAIL'}
+            </span>
+          </td>
+        </tr>
+      `;
+    })
     .join('');
 }
 
 // ============================================================================
-// 9. EVENT LISTENERS & BROWSER SAFEGUARDS
+// 10. EVENT LISTENERS & BROWSER SAFEGUARDS
 // ============================================================================
 function bindEvents() {
-  // Font Switcher
+  // Font switcher.
   els.fontSelector.addEventListener('change', (e) => {
     applyKrutiFont(e.target.value);
     renderLiveGlyphMap();
   });
 
-  // Layout Switcher
-  els.layoutTopBottomBtn.addEventListener('click', () => applyLayoutMode('top-bottom'));
-  els.layoutSideBySideBtn.addEventListener('click', () => applyLayoutMode('side-by-side'));
+  // Layout switcher.
+  els.layoutTopBottomBtn.addEventListener('click', () => {
+    applyLayoutMode('top-bottom');
+  });
 
-  // Passage & Duration Changes
-  els.passageSelect.addEventListener('change', (e) => selectPassage(e.target.value));
+  els.layoutSideBySideBtn.addEventListener('click', () => {
+    applyLayoutMode('side-by-side');
+  });
+
+  // Passage and duration changes.
+  els.passageSelect.addEventListener('change', (e) => {
+    selectPassage(e.target.value);
+  });
+
   els.durationSelect.addEventListener('change', resetTestState);
+
   els.modeSelect.addEventListener('change', handleTypingInput);
 
-  // Reset & Submit Buttons
+  // Reset and submit buttons.
   els.resetTestBtn.addEventListener('click', resetTestState);
-  els.submitTestBtn.addEventListener('click', () => finishTest(false));
 
-  // Typing Input Events & Strict Browser Safeguards
+  els.submitTestBtn.addEventListener('click', () => {
+    finishTest(false);
+  });
+
+  // Typing input events and strict browser safeguards.
   els.typingInput.addEventListener('keydown', handleTypingKeydown);
   els.typingInput.addEventListener('keyup', updateNumLockBadge);
   els.typingInput.addEventListener('input', handleTypingInput);
 
-  // Block Copy, Paste, Cut & Right-Click Context Menu
+  // Block copy, paste, cut, right-click context menu, and drop.
   ['paste', 'copy', 'cut', 'contextmenu', 'drop'].forEach((evtName) => {
-    els.typingInput.addEventListener(evtName, (e) => e.preventDefault());
+    els.typingInput.addEventListener(evtName, (e) => {
+      e.preventDefault();
+    });
   });
 
-  // Prevent mouse cursor repositioning inside the textarea; always keep caret at end
+  // Prevent mouse cursor repositioning inside the textarea.
   els.typingInput.addEventListener('mouseup', () => {
     const endPos = els.typingInput.value.length;
+
     els.typingInput.setSelectionRange(endPos, endPos);
   });
 
   els.typingInput.addEventListener('focus', () => {
     const endPos = els.typingInput.value.length;
+
     els.typingInput.setSelectionRange(endPos, endPos);
   });
 
-  // Global NumLock detection
+  // Global NumLock detection.
   window.addEventListener('keydown', updateNumLockBadge);
 
-  // Result Modal Controls
-  els.closeResultModalBtn.addEventListener('click', () => {
-    els.resultModal.hidden = true;
-  });
-  els.retryFromModalBtn.addEventListener('click', () => {
-    els.resultModal.hidden = true;
-    resetTestState();
-  });
-
-  // Alt-Code Cheat Sheet Modal
+  // Alt-code cheat sheet modal.
   els.openCheatSheetBtn.addEventListener('click', () => {
     els.cheatSheetModal.hidden = false;
   });
+
   els.closeCheatSheetBtn.addEventListener('click', () => {
     els.cheatSheetModal.hidden = true;
   });
 
-  // Custom Passage Modal
+  // Custom passage modal.
   els.openCustomPassageBtn.addEventListener('click', () => {
     els.customPassageModal.hidden = false;
     els.customTitle.focus();
   });
+
   const closeCustomModal = () => {
     els.customPassageModal.hidden = true;
     els.customPassageForm.reset();
   };
-  els.closeCustomPassageBtn.addEventListener('click', closeCustomModal);
-  els.cancelCustomPassageBtn.addEventListener('click', closeCustomModal);
+
+  els.closeCustomPassageBtn.addEventListener(
+    'click',
+    closeCustomModal
+  );
+
+  els.cancelCustomPassageBtn.addEventListener(
+    'click',
+    closeCustomModal
+  );
 
   els.customPassageForm.addEventListener('submit', (e) => {
     e.preventDefault();
+
     const title = els.customTitle.value.trim();
     const category = els.customCategory.value;
     const rawKruti = sanitizeText(els.customText.value);
+
     if (!title || !rawKruti) return;
 
     const newPassage = {
@@ -801,16 +1130,33 @@ function bindEvents() {
     };
 
     const existingCustom = getCustomPassagesFromStorage();
+
     existingCustom.push(newPassage);
-    localStorage.setItem(STORAGE_KEYS.CUSTOM_PASSAGES, JSON.stringify(existingCustom));
+
+    try {
+      localStorage.setItem(
+        STORAGE_KEYS.CUSTOM_PASSAGES,
+        JSON.stringify(existingCustom)
+      );
+    } catch (error) {
+      console.error('Unable to save custom passage:', error);
+
+      alert(
+        'The custom passage could not be saved. Please check browser storage.'
+      );
+
+      return;
+    }
 
     state.passages.push(newPassage);
+
     populatePassageDropdown();
     selectPassage(newPassage.id);
+
     closeCustomModal();
   });
 
-  // Clear History
+  // Clear history.
   els.clearHistoryBtn.addEventListener('click', () => {
     localStorage.removeItem(STORAGE_KEYS.HISTORY);
     renderHistoryTable();
@@ -818,44 +1164,78 @@ function bindEvents() {
 }
 
 // ============================================================================
-// 10. LIVE MARATHI KRUTI DEV ALT-CODE GLYPH MAP (ALT+0033 TO ALT+0255)
+// 11. LIVE MARATHI KRUTI DEV ALT-CODE GLYPH MAP
 // ============================================================================
 function renderLiveGlyphMap() {
   const grid = document.getElementById('liveGlyphGrid');
+
   if (!grid) return;
 
-  // Complete Windows-1252 mapping for bytes 128..159 (Alt+0128..Alt+0159)
+  // Complete Windows-1252 mapping for bytes 128..159.
   const win1252Map = {
-    128: 0x20ac, 130: 0x201a, 131: 0x0192, 132: 0x201e, 133: 0x2026,
-    134: 0x2020, 135: 0x2021, 136: 0x02c6, 137: 0x2030, 138: 0x0160,
-    139: 0x2039, 140: 0x0152, 142: 0x017d, 145: 0x2018, 146: 0x2019,
-    147: 0x201c, 148: 0x201d, 149: 0x2022, 150: 0x2013, 151: 0x2014,
-    152: 0x02dc, 153: 0x2122, 154: 0x0161, 155: 0x203a, 156: 0x0153,
-    158: 0x017e, 159: 0x0178
+    128: 0x20ac,
+    130: 0x201a,
+    131: 0x0192,
+    132: 0x201e,
+    133: 0x2026,
+    134: 0x2020,
+    135: 0x2021,
+    136: 0x02c6,
+    137: 0x2030,
+    138: 0x0160,
+    139: 0x2039,
+    140: 0x0152,
+    142: 0x017d,
+    145: 0x2018,
+    146: 0x2019,
+    147: 0x201c,
+    148: 0x201d,
+    149: 0x2022,
+    150: 0x2013,
+    151: 0x2014,
+    152: 0x02dc,
+    153: 0x2122,
+    154: 0x0161,
+    155: 0x203a,
+    156: 0x0153,
+    158: 0x017e,
+    159: 0x0178
   };
 
-  // Highlighted Marathi-essential Alt-codes in Kruti Dev 055 / DevLys 050
+  // Highlighted Marathi-essential Alt-codes.
   const marathiHighlights = new Set([
-    170, // ª -> ्र (rakar, e.g., महाराष्ट्र)
-    184, // ¸ -> य् (half ya, e.g., सहाय्यक)
+    170, // ª -> ्र
+    184, // ¸ -> य्
     188, // ¼ -> (
     189, // ½ -> )
-    204, // Ì -> क्क (e.g., शिक्का)
-    216, // Ø -> क्र (e.g., क्रमांक)
-    217, // Ù -> त्त (e.g., महत्त्वाचे)
-    218  // Ú -> र्‍ (Marathi eyelash ra, e.g., अधिकाऱ्याचा)
+    204, // Ì -> क्क
+    216, // Ø -> क्र
+    217, // Ù -> त्त
+    218  // Ú -> र्‍
   ]);
 
-  // Undefined Windows-1252 control bytes (129, 141, 143, 144, 157) & soft-hyphen (173)
-  const skippedCodes = new Set([129, 141, 143, 144, 157, 173]);
+  // Undefined Windows-1252 control bytes and soft-hyphen.
+  const skippedCodes = new Set([
+    129,
+    141,
+    143,
+    144,
+    157,
+    173
+  ]);
 
   const cells = [];
+
   for (let code = 33; code <= 255; code++) {
     if (skippedCodes.has(code)) continue;
+
     const unicodePoint = win1252Map[code] || code;
     const ch = String.fromCharCode(unicodePoint);
     const padded = String(code).padStart(4, '0');
-    const highlightClass = marathiHighlights.has(code) ? ' glyph-cell-marathi' : '';
+
+    const highlightClass = marathiHighlights.has(code)
+      ? ' glyph-cell-marathi'
+      : '';
 
     cells.push(`
       <div class="glyph-cell${highlightClass}" title="Hold Left Alt and type ${padded} on Numpad">
