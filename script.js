@@ -1,3 +1,4 @@
+
 /**
  * Maharashtra District Court Clerk — Marathi Typing Test Engine
  * Supports Kruti Dev 055 ASCII encoding, Numpad Alt-codes,
@@ -1185,15 +1186,20 @@ function bindEvents() {
 
   // --------------------------------------------------------------------------
   // Alt-Code Cheat Sheet Modal.
-  // Opens only when the user clicks the Alt-Code Cheat Sheet button.
+  // Populate both tables before opening the modal.
   // --------------------------------------------------------------------------
-  els.openCheatSheetBtn.addEventListener('click', () => {
-    els.cheatSheetModal.hidden = false;
-  });
+  if (els.openCheatSheetBtn && els.cheatSheetModal) {
+    els.openCheatSheetBtn.addEventListener('click', () => {
+      renderAltCodeTables();
+      els.cheatSheetModal.hidden = false;
+    });
+  }
 
-  els.closeCheatSheetBtn.addEventListener('click', () => {
-    els.cheatSheetModal.hidden = true;
-  });
+  if (els.closeCheatSheetBtn && els.cheatSheetModal) {
+    els.closeCheatSheetBtn.addEventListener('click', () => {
+      els.cheatSheetModal.hidden = true;
+    });
+  }
 
   // Custom passage modal.
   els.openCustomPassageBtn.addEventListener('click', () => {
@@ -1354,7 +1360,299 @@ function renderKrutiKeyboard() {
 }
 
 // ============================================================================
-// 12. LIVE MARATHI KRUTI DEV ALT-CODE GLYPH MAP
+// 12. ALT-CODE CHEAT SHEET DATA & TABLE RENDERING
+// ============================================================================
+
+/*
+ * The examples and extended characters below are transcribed from the
+ * Kruti Dev 055 PDF text supplied in the conversation.
+ *
+ * ASCII entries use the corresponding English keyboard character as Key.
+ * Extended entries use "-" because the supplied PDF does not specify a key.
+ * Blank examples are intentionally left blank where the PDF has no example.
+ */
+
+const ALT_CODE_EXAMPLES = {
+  34: 'iq”i] d”V',
+  35: '#i;k',
+  39: '‘;ke] ‘krd',
+  41: '‘kq)',
+  44: ',d',
+  45: 'iw.kZfojke-',
+  46: 'l.k',
+  47: '/kkdVk',
+
+  58: ':i',
+  59: ';orekG',
+  60: '<x',
+  61: 'i=',
+  62: '>xk',
+  63: '?kVuk] ?;kos',
+
+  66: 'Blk',
+  67: '‘kCn',
+  68: 'f’kDdk',
+  69: 'lkSE;',
+  70: 'rF;',
+  71: 'dkG',
+  72: 'lH;',
+  73: 'izkIr',
+  74: 'Je',
+  75: 'Kku',
+  76: 'LFkG',
+  77: 'Mck',
+  78: 'Nku',
+  79: 'O;Drh',
+  80: 'dksVkZP;k',
+  81: 'QGk',
+  82: 'iRrk',
+  83: 'uS_R;',
+  84: 'jkT;',
+  85: 'U;k;ky;',
+  86: 'Viky',
+  87: 'okWjaV',
+  88: 'vX.kh',
+  89: 'dY;k.k',
+  90: 'vtZ',
+
+  91: '[kVyk',
+  95: '_”kh',
+  96: 'i`Foh',
+
+  97: 'vuqLokj vankt',
+  98: 'bPNk',
+  99: 'cj.kh',
+  100: 'dyk',
+  101: 'eu',
+  102: 'fofgj',
+  103: 'gok',
+  104: 'uhjl',
+  105: 'iou',
+  106: 'jtk',
+  107: '◌ा ek=k',
+  108: 'lnj',
+  109: 'mPp',
+  110: 'nLr,sot',
+  111: 'oj',
+  112: 'pyk[kh',
+  113: 'xqUgk',
+  114: 'ryko',
+  115: 'osG',
+  116: 'tx',
+  117: 'uG',
+  118: 'vihy',
+  119: 'nwj',
+  120: 'xor',
+  121: 'yyhr',
+  122: 'izFke',
+  123: 'i{kdkj',
+  124: 'x|',
+  125: 'f}rh;',
+  126: 'd sl'
+};
+
+// Extended Alt-Code entries exactly as supplied in the PDF text.
+// Format: [display character, numeric code, key, use example]
+const ALT_CODE_EXTENDED_ROWS = [
+  ['‚', 130, '-', '‘k‚i'],
+  ['ƒ', 131, '-', '?kj'],
+  ['„', 132, '-', 'cz„'],
+  ['…', 133, '-', 'Mk…yx'],
+  ['‡', 135, '-', 'vk‡ku'],
+  ['‰', 137, '-', 'O;‰h'],
+  ['Š', 138, '-', ''],
+  ['‹', 139, '-', '‹okl'],
+  ['Œ', 140, '-', ''],
+  ['‘', 145, '-', ''],
+  ['’', 146, '-', ''],
+  ['“', 147, '-', ''],
+  ['”', 148, '-', ''],
+  ['•', 149, '-', ''],
+  ['–', 150, '-', ''],
+
+  ['—', 151, '-', ''],
+  ['˜', 152, '-', ''],
+  ['™', 153, '-', ''],
+  ['›', 155, '-', ''],
+  ['Ÿ', 159, '-', ''],
+  ['(Unbreakable Space)', 160, '-', ''],
+  ['¡', 161, '-', ''],
+  ['¢', 162, '-', ''],
+  ['£', 163, '-', ''],
+  ['¤', 164, '-', ''],
+  ['¥', 165, '-', ''],
+  ['¦', 166, '-', ''],
+  ['§', 167, '-', ''],
+  ['¨', 168, '-', ''],
+  ['©', 169, '-', ''],
+  ['ª', 170, '-', ''],
+  ['«', 171, '-', ''],
+  ['¬', 172, '-', ''],
+  ['-', 173, '-', ''],
+  ['®', 174, '-', ''],
+  ['¯', 175, '-', ''],
+  ['°', 176, '-', ''],
+  ['±', 177, '-', ''],
+  ['³', 179, '-', ''],
+  ['´', 180, '-', ''],
+  ['¶', 182, '-', ''],
+  ['·', 183, '-', ''],
+  ['¸', 184, '-', ''],
+  ['º', 186, '-', ''],
+  ['»', 187, '-', ''],
+  ['¼', 188, '-', ''],
+  ['½', 189, '-', ''],
+  ['¾', 190, '-', ''],
+  ['¿', 191, '-', ''],
+  ['À', 192, '-', ''],
+  ['Á', 193, '-', ''],
+  ['Ã', 195, '-', ''],
+  ['Ä', 196, '-', ''],
+  ['Å', 197, '-', ''],
+  ['Æ', 198, '-', ''],
+  ['Ç', 199, '-', ''],
+  ['È', 200, '-', ''],
+  ['É', 201, '-', ''],
+  ['Ê', 202, '-', ''],
+  ['Ë', 203, '-', ''],
+  ['Ì', 204, '-', ''],
+  ['Í', 205, '-', ''],
+  ['Î', 206, '-', ''],
+  ['Ï', 207, '-', ''],
+  ['Ð', 208, '-', ''],
+  ['Ñ', 209, '-', ''],
+  ['Ò', 210, '-', ''],
+  ['Ó', 211, '-', ''],
+  ['Ô', 212, '-', ''],
+  ['Ö', 214, '-', ''],
+  ['Ø', 216, '-', ''],
+  ['Ù', 217, '-', ''],
+  ['Ú', 218, '-', ''],
+  ['Û', 219, '-', ''],
+  ['Ü', 220, '-', ''],
+  ['Ý', 221, '-', ''],
+  ['Þ', 222, '-', ''],
+  ['ß', 223, '-', ''],
+  ['à', 224, '-', ''],
+  ['á', 225, '-', ''],
+  ['â', 226, '-', ''],
+  ['ã', 227, '-', ''],
+  ['ä', 228, '-', ''],
+  ['å', 229, '-', ''],
+  ['æ', 230, '-', ''],
+  ['ç', 231, '-', ''],
+  ['è', 232, '-', ''],
+  ['é', 233, '-', ''],
+  ['ê', 234, '-', ''],
+  ['ë', 235, '-', ''],
+  ['ì', 236, '-', ''],
+  ['í', 237, '-', ''],
+  ['î', 238, '-', ''],
+  ['ï', 239, '-', ''],
+  ['ð', 240, '-', ''],
+  ['ñ', 241, '-', ''],
+  ['ó', 243, '-', ''],
+  ['ô', 244, '-', ''],
+  ['õ', 245, '-', ''],
+  ['ö', 246, '-', ''],
+  ['÷', 247, '-', ''],
+  ['ø', 248, '-', ''],
+  ['ù', 249, '-', '']
+];
+
+/**
+ * Creates one Alt-Code table row.
+ */
+function createAltCodeRow(character, code, key, example) {
+  const row = document.createElement('tr');
+
+  const characterCell = document.createElement('td');
+  characterCell.textContent = character;
+
+  // Display characters using the selected Kruti Dev font.
+  if (character !== '(Unbreakable Space)') {
+    characterCell.classList.add('kruti-sample');
+  }
+
+  const codeCell = document.createElement('td');
+  codeCell.textContent = `Alt + ${String(code).padStart(4, '0')}`;
+
+  const keyCell = document.createElement('td');
+  keyCell.textContent = key || '-';
+
+  const exampleCell = document.createElement('td');
+  exampleCell.textContent = example || '';
+
+  row.append(
+    characterCell,
+    codeCell,
+    keyCell,
+    exampleCell
+  );
+
+  return row;
+}
+
+/**
+ * Populates the two independently scrollable Alt-Code tables.
+ *
+ * Left table: 0033–0150
+ * Right table: 0151–0249
+ */
+function renderAltCodeTables() {
+  const leftBody = document.getElementById('altCodeTableLeft');
+  const rightBody = document.getElementById('altCodeTableRight');
+
+  if (!leftBody || !rightBody) {
+    console.warn(
+      'Alt-Code table elements were not found. Check altCodeTableLeft and altCodeTableRight in index.html.'
+    );
+    return;
+  }
+
+  leftBody.replaceChildren();
+  rightBody.replaceChildren();
+
+  // --------------------------------------------------------------------------
+  // ASCII entries: Alt + 0033 through Alt + 0126.
+  // The English character is also the Key column value.
+  // --------------------------------------------------------------------------
+  for (let code = 33; code <= 126; code++) {
+    const character = String.fromCharCode(code);
+    const example = ALT_CODE_EXAMPLES[code] || '';
+
+    leftBody.appendChild(
+      createAltCodeRow(
+        character,
+        code,
+        character,
+        example
+      )
+    );
+  }
+
+  // --------------------------------------------------------------------------
+  // Extended entries: codes 0130–0150 and 0151–0249.
+  // The PDF does not provide a physical key for these entries.
+  // --------------------------------------------------------------------------
+  ALT_CODE_EXTENDED_ROWS.forEach(([character, code, key, example]) => {
+    const row = createAltCodeRow(
+      character,
+      code,
+      key,
+      example
+    );
+
+    if (code >= 33 && code <= 150) {
+      leftBody.appendChild(row);
+    } else if (code >= 151 && code <= 249) {
+      rightBody.appendChild(row);
+    }
+  });
+}
+
+// ============================================================================
+// 13. LIVE MARATHI KRUTI DEV ALT-CODE GLYPH MAP
 // ============================================================================
 function renderLiveGlyphMap() {
   const grid = document.getElementById('liveGlyphGrid');
