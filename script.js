@@ -1,9 +1,9 @@
-
 /**
  * Maharashtra District Court Clerk — Marathi Typing Test Engine
- * Supports Kruti Dev 055 / 010 ASCII encoding, Numpad Alt-codes,
+ * Supports Kruti Dev 055 ASCII encoding, Numpad Alt-codes,
  * Official 30 WPM scoring rules, jsdiff error classification,
- * localStorage history, and sessionStorage result reports.
+ * localStorage history, sessionStorage result reports,
+ * and a visual Kruti Dev 055 keyboard.
  */
 
 'use strict';
@@ -60,6 +60,84 @@ const state = {
   isFinished: false,
   startTimeMs: null
 };
+
+// ============================================================================
+// 2A. VISUAL KRUTI DEV 055 KEYBOARD LAYOUT
+// ============================================================================
+// The shifted and unshifted characters are ASCII characters rendered using
+// the Kruti Dev 055 font. These are visual labels only; they do not type.
+const KRUTI_KEYBOARD_ROWS = [
+  [
+    { key: '`', shifted: '~', normal: '`', width: 'wide' },
+    { key: '1', shifted: '!', normal: '1' },
+    { key: '2', shifted: '@', normal: '2' },
+    { key: '3', shifted: '#', normal: '3' },
+    { key: '4', shifted: '$', normal: '4' },
+    { key: '5', shifted: '%', normal: '5' },
+    { key: '6', shifted: '^', normal: '6' },
+    { key: '7', shifted: '&', normal: '7' },
+    { key: '8', shifted: '*', normal: '8' },
+    { key: '9', shifted: '(', normal: '9' },
+    { key: '0', shifted: ')', normal: '0' },
+    { key: '-', shifted: '_', normal: '-' },
+    { key: '=', shifted: '+', normal: '=' },
+    { special: 'Backspace', width: 'extra-wide' }
+  ],
+  [
+    { special: 'Tab', width: 'wide' },
+    { key: 'Q', shifted: 'Q', normal: 'q' },
+    { key: 'W', shifted: 'W', normal: 'w' },
+    { key: 'E', shifted: 'E', normal: 'e' },
+    { key: 'R', shifted: 'R', normal: 'r' },
+    { key: 'T', shifted: 'T', normal: 't' },
+    { key: 'Y', shifted: 'Y', normal: 'y' },
+    { key: 'U', shifted: 'U', normal: 'u' },
+    { key: 'I', shifted: 'I', normal: 'i' },
+    { key: 'O', shifted: 'O', normal: 'o' },
+    { key: 'P', shifted: 'P', normal: 'p' },
+    { key: '[', shifted: '{', normal: '[' },
+    { key: ']', shifted: '}', normal: ']' },
+    { key: '\\', shifted: '|', normal: '\\', width: 'wide' }
+  ],
+  [
+    { special: 'Caps Lock', width: 'extra-wide' },
+    { key: 'A', shifted: 'A', normal: 'a' },
+    { key: 'S', shifted: 'S', normal: 's' },
+    { key: 'D', shifted: 'D', normal: 'd' },
+    { key: 'F', shifted: 'F', normal: 'f' },
+    { key: 'G', shifted: 'G', normal: 'g' },
+    { key: 'H', shifted: 'H', normal: 'h' },
+    { key: 'J', shifted: 'J', normal: 'j' },
+    { key: 'K', shifted: 'K', normal: 'k' },
+    { key: 'L', shifted: 'L', normal: 'l' },
+    { key: ';', shifted: ':', normal: ';' },
+    { key: "'", shifted: '"', normal: "'" },
+    { special: 'Enter', width: 'extra-wide' }
+  ],
+  [
+    { special: 'Shift', width: 'extra-wide' },
+    { key: 'Z', shifted: 'Z', normal: 'z' },
+    { key: 'X', shifted: 'X', normal: 'x' },
+    { key: 'C', shifted: 'C', normal: 'c' },
+    { key: 'V', shifted: 'V', normal: 'v' },
+    { key: 'B', shifted: 'B', normal: 'b' },
+    { key: 'N', shifted: 'N', normal: 'n' },
+    { key: 'M', shifted: 'M', normal: 'm' },
+    { key: ',', shifted: '<', normal: ',' },
+    { key: '.', shifted: '>', normal: '.' },
+    { key: '/', shifted: '?', normal: '/' },
+    { special: 'Shift', width: 'extra-wide' }
+  ],
+  [
+    { special: 'Ctrl', width: 'wide' },
+    { special: 'Fn' },
+    { special: 'Windows' },
+    { special: 'Alt', width: 'wide' },
+    { special: 'Space', width: 'space' },
+    { special: 'Alt', width: 'wide' },
+    { special: 'Ctrl', width: 'wide' }
+  ]
+];
 
 // ============================================================================
 // 3. DOM ELEMENT REFERENCES
@@ -1028,10 +1106,12 @@ function renderHistoryTable() {
 // ============================================================================
 function bindEvents() {
   // Font switcher.
-  els.fontSelector.addEventListener('change', (e) => {
-    applyKrutiFont(e.target.value);
-    renderLiveGlyphMap();
-  });
+  if (els.fontSelector) {
+    els.fontSelector.addEventListener('change', (e) => {
+      applyKrutiFont(e.target.value);
+      renderLiveGlyphMap();
+    });
+  }
 
   // Layout switcher.
   els.layoutTopBottomBtn.addEventListener('click', () => {
@@ -1090,14 +1170,18 @@ function bindEvents() {
   // Kruti Dev Keyboard Modal.
   // Opens only when the user clicks the Kruti Dev Keyboard button.
   // --------------------------------------------------------------------------
-  els.openKrutiKeyboardBtn.addEventListener('click', () => {
-    renderLiveGlyphMap();
-    els.krutiKeyboardModal.hidden = false;
-  });
+  if (els.openKrutiKeyboardBtn && els.krutiKeyboardModal) {
+    els.openKrutiKeyboardBtn.addEventListener('click', () => {
+      renderKrutiKeyboard();
+      els.krutiKeyboardModal.hidden = false;
+    });
+  }
 
-  els.closeKrutiKeyboardBtn.addEventListener('click', () => {
-    els.krutiKeyboardModal.hidden = true;
-  });
+  if (els.closeKrutiKeyboardBtn && els.krutiKeyboardModal) {
+    els.closeKrutiKeyboardBtn.addEventListener('click', () => {
+      els.krutiKeyboardModal.hidden = true;
+    });
+  }
 
   // --------------------------------------------------------------------------
   // Alt-Code Cheat Sheet Modal.
@@ -1185,7 +1269,92 @@ function bindEvents() {
 }
 
 // ============================================================================
-// 11. LIVE MARATHI KRUTI DEV ALT-CODE GLYPH MAP
+// 11. VISUAL KRUTI DEV 055 KEYBOARD RENDERING
+// ============================================================================
+function renderKrutiKeyboard() {
+  const modal = els.krutiKeyboardModal;
+
+  if (!modal) return;
+
+  // Prefer the dedicated container from index.html.
+  let container = document.getElementById('krutiKeyboardContainer');
+
+  // If the dedicated container is absent, create one inside the modal.
+  if (!container) {
+    const modalContent =
+      modal.querySelector('.modal-content') || modal;
+
+    container = document.createElement('div');
+    container.id = 'krutiKeyboardContainer';
+    container.className = 'kruti-keyboard-container';
+
+    modalContent.appendChild(container);
+  }
+
+  // Rebuild the keyboard each time it opens.
+  container.innerHTML = '';
+  container.style.fontFamily = 'var(--active-kruti-font), sans-serif';
+
+  const keyboard = document.createElement('div');
+  keyboard.className = 'kruti-keyboard';
+
+  KRUTI_KEYBOARD_ROWS.forEach((rowData) => {
+    const row = document.createElement('div');
+    row.className = 'kruti-keyboard-row';
+
+    rowData.forEach((keyData) => {
+      const keyElement = document.createElement('div');
+
+      if (keyData.special) {
+        keyElement.className = 'kruti-key kruti-key-special';
+
+        if (keyData.width) {
+          keyElement.classList.add(`kruti-key-${keyData.width}`);
+        }
+
+        const specialLabel = document.createElement('span');
+        specialLabel.className = 'kruti-key-special-label';
+        specialLabel.textContent = keyData.special;
+
+        keyElement.appendChild(specialLabel);
+      } else {
+        keyElement.className = 'kruti-key kruti-key-character';
+
+        if (keyData.width) {
+          keyElement.classList.add(`kruti-key-${keyData.width}`);
+        }
+
+        const shiftedGlyph = document.createElement('span');
+        shiftedGlyph.className = 'kruti-key-shifted';
+        shiftedGlyph.textContent = keyData.shifted;
+
+        const englishKey = document.createElement('span');
+        englishKey.className = 'kruti-key-english';
+        englishKey.textContent = keyData.key;
+
+        const normalGlyph = document.createElement('span');
+        normalGlyph.className = 'kruti-key-normal';
+        normalGlyph.textContent = keyData.normal;
+
+        keyElement.appendChild(shiftedGlyph);
+        keyElement.appendChild(englishKey);
+        keyElement.appendChild(normalGlyph);
+      }
+
+      // These are display-only elements, not clickable typing controls.
+      keyElement.setAttribute('aria-hidden', 'true');
+
+      row.appendChild(keyElement);
+    });
+
+    keyboard.appendChild(row);
+  });
+
+  container.appendChild(keyboard);
+}
+
+// ============================================================================
+// 12. LIVE MARATHI KRUTI DEV ALT-CODE GLYPH MAP
 // ============================================================================
 function renderLiveGlyphMap() {
   const grid = document.getElementById('liveGlyphGrid');
