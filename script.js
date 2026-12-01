@@ -1564,33 +1564,32 @@ const ALT_CODE_EXTENDED_ROWS = [
  * Creates one Alt-Code table row.
  */
 function createAltCodeRow(character, code, key, example) {
-  const row = document.createElement('tr');
+  const tr = document.createElement('tr');
 
+  // Character column
   const characterCell = document.createElement('td');
+  characterCell.className = 'kruti-sample';
   characterCell.textContent = character;
 
-  // Display characters using the selected Kruti Dev font.
-  if (character !== '(Unbreakable Space)') {
-    characterCell.classList.add('kruti-sample');
-  }
-
+  // Alt Code column
   const codeCell = document.createElement('td');
   codeCell.textContent = `Alt + ${String(code).padStart(4, '0')}`;
 
+  // Key column
   const keyCell = document.createElement('td');
-  keyCell.textContent = key || '-';
+  keyCell.textContent = key || '';
 
+  // Use Example column — must use Kruti Dev font
   const exampleCell = document.createElement('td');
+  exampleCell.className = 'kruti-sample alt-code-example';
   exampleCell.textContent = example || '';
 
-  row.append(
-    characterCell,
-    codeCell,
-    keyCell,
-    exampleCell
-  );
+  tr.appendChild(characterCell);
+  tr.appendChild(codeCell);
+  tr.appendChild(keyCell);
+  tr.appendChild(exampleCell);
 
-  return row;
+  return tr;
 }
 
 /**
