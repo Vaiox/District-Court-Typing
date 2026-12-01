@@ -1,0 +1,793 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Maharashtra District Court Clerk — Marathi Typing Test (Kruti Dev 055)</title>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet" />
+
+  <link rel="stylesheet" href="style.css" />
+
+  <!-- jsdiff via CDN for accurate word-level error classification -->
+  <script src="https://cdn.jsdelivr.net/npm/diff@5.2.0/dist/diff.min.js"></script>
+</head>
+
+<body>
+
+  <!-- Mobile / Tablet Advisory Banner -->
+  <div class="device-warning" role="alert">
+    <strong>Desktop Recommended:</strong> Maharashtra District Court Clerk typing tests require a physical keyboard with a dedicated Numpad for Kruti Dev Alt-codes. Please practice on a desktop or laptop.
+  </div>
+
+  <!-- Top Navigation & Font / Utility Controls -->
+  <header class="app-header">
+
+    <div class="header-brand">
+      <div class="emblem-badge">MH-DC</div>
+      <div>
+        <h1>Maharashtra District Court Clerk — Marathi Typing Test</h1>
+        <p class="subtitle">Official 30 WPM Qualifying Simulator • Kruti Dev 055 / 010</p>
+      </div>
+    </div>
+
+    <div class="header-actions">
+
+      <div class="numlock-badge" id="numlockBadge" title="NumLock is required for Numpad Alt-codes">
+        <span class="status-dot"></span>
+        <span id="numlockText">NumLock: Press Key</span>
+      </div>
+
+      <label class="control-inline" for="fontSelector">
+        <span>Font:</span>
+        <select id="fontSelector" aria-label="Select Kruti Dev Font">
+          <option value="KrutiDev055" selected>Kruti Dev 055 (Default)</option>
+          <option value="KrutiDev010">Kruti Dev 010</option>
+        </select>
+      </label>
+
+      <!-- NEW: Kruti Dev Keyboard Button -->
+      <button
+        type="button"
+        class="btn btn-secondary"
+        id="openKrutiKeyboardBtn"
+      >
+        Kruti Dev Keyboard
+      </button>
+
+      <!-- Existing Alt-Code Cheat Sheet Button -->
+      <button
+        type="button"
+        class="btn btn-secondary"
+        id="openCheatSheetBtn"
+      >
+        Alt-Code Cheat Sheet
+      </button>
+
+      <button
+        type="button"
+        class="btn btn-primary"
+        id="openCustomPassageBtn"
+      >
+        + Add Custom Passage
+      </button>
+
+    </div>
+  </header>
+
+
+  <main class="container">
+
+    <!-- Exam Configuration & Live Metrics Bar -->
+    <section class="control-panel" aria-label="Test Configuration and Live Stats">
+
+      <div class="controls-grid">
+
+        <div class="control-group">
+          <label for="passageSelect">Legal Passage</label>
+          <select id="passageSelect"></select>
+        </div>
+
+        <div class="control-group">
+          <label for="durationSelect">Duration</label>
+          <select id="durationSelect">
+            <option value="600" selected>10 Minutes (Official)</option>
+            <option value="300">5 Minutes</option>
+            <option value="120">2 Minutes</option>
+            <option value="60">1 Minute</option>
+          </select>
+        </div>
+
+        <div class="control-group">
+          <label for="modeSelect">Test Mode</label>
+          <select id="modeSelect">
+            <option value="practice" selected>Practice Mode (Live Colors)</option>
+            <option value="exam">Exam Mode (Strict Court Sim)</option>
+          </select>
+        </div>
+
+        <div class="control-group">
+          <label for="backspaceSelect">Backspace Rule</label>
+          <select id="backspaceSelect">
+            <option value="unrestricted" selected>Unrestricted</option>
+            <option value="current-word">Current Word Only</option>
+            <option value="disabled">Disabled (Strict)</option>
+          </select>
+        </div>
+
+        <div class="control-group">
+          <label>View Layout</label>
+
+          <div class="layout-toggle" role="group" aria-label="Layout Mode Toggle">
+
+            <button
+              type="button"
+              class="layout-btn active"
+              id="layoutTopBottomBtn"
+              data-layout="top-bottom"
+            >
+              Top-Bottom
+            </button>
+
+            <button
+              type="button"
+              class="layout-btn"
+              id="layoutSideBySideBtn"
+              data-layout="side-by-side"
+            >
+              Side-by-Side
+            </button>
+
+          </div>
+        </div>
+
+      </div>
+
+
+      <!-- Live Timer & Action Bar -->
+      <div class="live-bar">
+
+        <div class="live-metrics">
+
+          <div class="metric-pill timer-pill" id="timerBox">
+            <span class="metric-label">TIME LEFT</span>
+            <span class="metric-value" id="timerDisplay">10:00</span>
+          </div>
+
+          <div class="metric-pill">
+            <span class="metric-label">TYPED WORDS</span>
+            <span class="metric-value" id="liveWordCount">0 / 0</span>
+          </div>
+
+          <div class="metric-pill">
+            <span class="metric-label">KEYSTROKES</span>
+            <span class="metric-value" id="liveKeystrokes">0</span>
+          </div>
+
+          <div class="metric-pill">
+            <span class="metric-label">STATUS</span>
+            <span class="metric-value status-ready" id="testStatusText">
+              Start typing to begin
+            </span>
+          </div>
+
+        </div>
+
+        <div class="test-buttons">
+          <button type="button" class="btn btn-secondary" id="resetTestBtn">
+            Reset
+          </button>
+
+          <button type="button" class="btn btn-danger" id="submitTestBtn">
+            Submit Test
+          </button>
+        </div>
+
+      </div>
+    </section>
+
+
+    <!-- Typing Workspace -->
+    <section class="workspace layout-top-bottom" id="workspaceContainer">
+
+      <!-- Reference Passage Box -->
+      <div class="pane passage-pane">
+
+        <div class="pane-header">
+          <span class="pane-title" id="passageTitleDisplay">
+            Reference Passage
+          </span>
+
+          <span class="pane-badge" id="passageCategoryDisplay">
+            Civil Procedure
+          </span>
+        </div>
+
+        <div
+          class="passage-box kruti-text"
+          id="passageDisplay"
+          aria-label="Reference Marathi Passage"
+        ></div>
+
+      </div>
+
+
+      <!-- User Typing Input Box -->
+      <div class="pane input-pane">
+
+        <div class="pane-header">
+          <span class="pane-title">Candidate Typing Area</span>
+
+          <span class="pane-hint">
+            Copy, Paste, Tab, Enter & Cursor Jump Blocked
+          </span>
+        </div>
+
+        <textarea
+          id="typingInput"
+          class="typing-box kruti-text"
+          placeholder=";Fks VkbZi dj.;kl lq#okr djk--- (Start typing here...)"
+          autocomplete="off"
+          autocorrect="off"
+          autocapitalize="off"
+          spellcheck="false"
+        ></textarea>
+
+      </div>
+
+    </section>
+
+
+    <!-- Recent Progress History -->
+    <section class="history-section" aria-label="Recent Test Attempts">
+
+      <div class="section-header">
+
+        <div>
+          <h2>Recent Progress History</h2>
+
+          <p class="section-sub">
+            Last 15 attempts saved locally in your browser
+            (Target: Net WPM ≥ 30 & Error ≤ 5%)
+          </p>
+        </div>
+
+        <button
+          type="button"
+          class="btn btn-secondary btn-sm"
+          id="clearHistoryBtn"
+        >
+          Clear History
+        </button>
+
+      </div>
+
+
+      <div class="table-wrapper">
+
+        <table class="history-table">
+
+          <thead>
+            <tr>
+              <th>Date & Time</th>
+              <th>Passage</th>
+              <th>Mode</th>
+              <th>Duration</th>
+              <th>Gross WPM</th>
+              <th>Net WPM</th>
+              <th>Accuracy</th>
+              <th>Mistakes (F / H)</th>
+              <th>Result</th>
+            </tr>
+          </thead>
+
+          <tbody id="historyTableBody">
+            <tr>
+              <td colspan="9" class="empty-row">
+                No tests completed yet. Complete a test to record your progress.
+              </td>
+            </tr>
+          </tbody>
+
+        </table>
+
+      </div>
+    </section>
+
+  </main>
+
+
+  <!-- =========================================================
+       MODAL 1: POST-TEST SCORECARD & WORD COMPARISON
+  ========================================================== -->
+
+  <div class="modal-backdrop" id="resultModal" hidden>
+
+    <div
+      class="modal modal-lg"
+      role="dialog"
+      aria-modal="true"
+      aria-labelledby="resultModalTitle"
+    >
+
+      <div class="modal-header">
+
+        <div>
+          <h2 id="resultModalTitle">
+            Maharashtra District Court — Typing Evaluation Report
+          </h2>
+
+          <p class="modal-sub" id="resultPassageMeta"></p>
+        </div>
+
+        <div class="verdict-badge" id="verdictBadge">
+          PASS
+        </div>
+
+      </div>
+
+
+      <div class="modal-body">
+
+        <p class="verdict-feedback" id="verdictFeedback"></p>
+
+
+        <div class="scorecard-grid">
+
+          <div class="score-card highlight-card">
+            <span class="score-label">Net Speed</span>
+            <span class="score-val" id="resNetWpm">0.0</span>
+            <span class="score-unit">WPM (Min 30)</span>
+          </div>
+
+          <div class="score-card">
+            <span class="score-label">Gross Speed</span>
+            <span class="score-val" id="resGrossWpm">0.0</span>
+            <span class="score-unit">WPM</span>
+          </div>
+
+          <div class="score-card">
+            <span class="score-label">Accuracy</span>
+            <span class="score-val" id="resAccuracy">0.0%</span>
+            <span class="score-unit">Max 5% Error</span>
+          </div>
+
+          <div class="score-card">
+            <span class="score-label">Keystrokes</span>
+            <span class="score-val" id="resKeystrokes">0</span>
+            <span class="score-unit">Total Characters</span>
+          </div>
+
+          <div class="score-card">
+            <span class="score-label">Full Mistakes</span>
+            <span class="score-val text-danger" id="resFullMistakes">0</span>
+            <span class="score-unit">1.0 Penalty Each</span>
+          </div>
+
+          <div class="score-card">
+            <span class="score-label">Half Mistakes</span>
+            <span class="score-val text-warning" id="resHalfMistakes">0</span>
+            <span class="score-unit">0.5 Penalty Each</span>
+          </div>
+
+        </div>
+
+
+        <div class="diff-legend">
+
+          <span class="legend-item">
+            <i class="dot dot-correct"></i> Correct
+          </span>
+
+          <span class="legend-item">
+            <i class="dot dot-wrong"></i>
+            Misspelled / Half-Mistake (typed → expected)
+          </span>
+
+          <span class="legend-item">
+            <i class="dot dot-omitted"></i> Omitted Word
+          </span>
+
+          <span class="legend-item">
+            <i class="dot dot-extra"></i> Extra Word
+          </span>
+
+        </div>
+
+        <div class="diff-review-box kruti-text" id="diffReviewContainer"></div>
+
+      </div>
+
+
+      <div class="modal-footer">
+
+        <button
+          type="button"
+          class="btn btn-secondary"
+          id="closeResultModalBtn"
+        >
+          Close
+        </button>
+
+        <button
+          type="button"
+          class="btn btn-primary"
+          id="retryFromModalBtn"
+        >
+          Practice Again
+        </button>
+
+      </div>
+
+    </div>
+  </div>
+
+
+
+  <!-- =========================================================
+       MODAL 2: KRUTI DEV KEYBOARD
+       Opens ONLY when Kruti Dev Keyboard button is clicked.
+  ========================================================== -->
+
+  <div class="modal-backdrop" id="krutiKeyboardModal" hidden>
+
+    <div
+      class="modal modal-lg"
+      role="dialog"
+      aria-modal="true"
+      aria-labelledby="krutiKeyboardTitle"
+    >
+
+      <div class="modal-header">
+
+        <div>
+          <h2 id="krutiKeyboardTitle">
+            Kruti Dev 055 — Keyboard Layout
+          </h2>
+
+          <p class="modal-sub">
+            Physical keyboard key mappings for Kruti Dev typing
+          </p>
+        </div>
+
+        <button
+          type="button"
+          class="close-icon"
+          id="closeKrutiKeyboardBtn"
+          aria-label="Close"
+        >
+          &times;
+        </button>
+
+      </div>
+
+
+      <div class="modal-body">
+
+        <p class="modal-sub">
+          Select the keyboard layout corresponding to your selected font.
+          The character mappings will be displayed on their respective keys.
+        </p>
+
+
+        <!-- Keyboard Font Information -->
+        <div class="kruti-keyboard-toolbar">
+
+          <span>
+            Selected Font:
+            <strong id="keyboardFontDisplay">Kruti Dev 055</strong>
+          </span>
+
+          <span>
+            Shift and unshifted mappings are shown separately.
+          </span>
+
+        </div>
+
+
+        <!-- JavaScript-generated keyboard -->
+        <div
+          class="kruti-keyboard-container"
+          id="krutiKeyboardContainer"
+          aria-label="Kruti Dev physical keyboard layout"
+        >
+
+          <p class="empty-row" id="keyboardLoadingMessage">
+            Keyboard mappings will be loaded from the verified PDF reference.
+          </p>
+
+        </div>
+
+
+        <p class="modal-sub">
+          Note: The supplied PDF documents physical key mappings and
+          Alt-code mappings separately. Characters without a documented
+          physical key will not be assigned an invented key.
+        </p>
+
+      </div>
+
+
+      <div class="modal-footer">
+
+        <button
+          type="button"
+          class="btn btn-secondary"
+          id="closeKrutiKeyboardFooterBtn"
+        >
+          Close
+        </button>
+
+      </div>
+
+    </div>
+  </div>
+
+
+
+  <!-- =========================================================
+       MODAL 3: ALT-CODE CHEAT SHEET
+       Two independently scrollable sections.
+  ========================================================== -->
+
+  <div class="modal-backdrop" id="cheatSheetModal" hidden>
+
+    <div
+      class="modal modal-lg"
+      role="dialog"
+      aria-modal="true"
+      aria-labelledby="cheatSheetTitle"
+    >
+
+      <div class="modal-header">
+
+        <div>
+          <h2 id="cheatSheetTitle">
+            Kruti Dev 055 — Alt-Code Cheat Sheet
+          </h2>
+
+          <p class="modal-sub">
+            Ensure <strong>NumLock is ON</strong> and use the right-hand numeric keypad.
+          </p>
+        </div>
+
+        <button
+          type="button"
+          class="close-icon"
+          id="closeCheatSheetBtn"
+          aria-label="Close"
+        >
+          &times;
+        </button>
+
+      </div>
+
+
+      <div class="modal-body">
+
+        <!-- Two-column independently scrollable layout -->
+        <div class="alt-code-sections">
+
+
+          <!-- LEFT SECTION: 0033–0150 -->
+          <section
+            class="alt-code-section"
+            aria-labelledby="altCodeLeftTitle"
+          >
+
+            <div class="alt-code-section-header">
+              <h3 id="altCodeLeftTitle">
+                Alt Codes 0033–0150
+              </h3>
+            </div>
+
+
+            <div class="alt-code-table-wrapper">
+
+              <table class="alt-table">
+
+                <thead>
+                  <tr>
+                    <th>Character</th>
+                    <th>Alt Code</th>
+                    <th>Key</th>
+                    <th>Use Example</th>
+                  </tr>
+                </thead>
+
+                <tbody id="altCodeTableLeft">
+
+                  <!-- Populated from verified PDF data in script.js -->
+
+                </tbody>
+
+              </table>
+
+            </div>
+
+          </section>
+
+
+
+          <!-- RIGHT SECTION: 0151–0249 -->
+          <section
+            class="alt-code-section"
+            aria-labelledby="altCodeRightTitle"
+          >
+
+            <div class="alt-code-section-header">
+              <h3 id="altCodeRightTitle">
+                Alt Codes 0151–0249
+              </h3>
+            </div>
+
+
+            <div class="alt-code-table-wrapper">
+
+              <table class="alt-table">
+
+                <thead>
+                  <tr>
+                    <th>Character</th>
+                    <th>Alt Code</th>
+                    <th>Key</th>
+                    <th>Use Example</th>
+                  </tr>
+                </thead>
+
+                <tbody id="altCodeTableRight">
+
+                  <!-- Populated from verified PDF data in script.js -->
+
+                </tbody>
+
+              </table>
+
+            </div>
+
+          </section>
+
+        </div>
+
+      </div>
+
+    </div>
+
+  </div>
+
+
+
+  <!-- =========================================================
+       MODAL 4: ADD CUSTOM KRUTI DEV PASSAGE
+  ========================================================== -->
+
+  <div class="modal-backdrop" id="customPassageModal" hidden>
+
+    <div
+      class="modal modal-md"
+      role="dialog"
+      aria-modal="true"
+      aria-labelledby="customPassageTitle"
+    >
+
+      <div class="modal-header">
+
+        <div>
+          <h2 id="customPassageTitle">
+            Add Custom Kruti Dev Passage
+          </h2>
+
+          <p class="modal-sub">
+            Paste raw Kruti Dev ASCII text to save locally in your browser
+          </p>
+        </div>
+
+        <button
+          type="button"
+          class="close-icon"
+          id="closeCustomPassageBtn"
+          aria-label="Close"
+        >
+          &times;
+        </button>
+
+      </div>
+
+
+      <form id="customPassageForm" class="modal-body">
+
+        <div class="form-field">
+
+          <label for="customTitle">
+            Passage Title
+          </label>
+
+          <input
+            type="text"
+            id="customTitle"
+            required
+            placeholder="e.g., Civil Suit Judgment — Nashik District Court"
+          />
+
+        </div>
+
+
+        <div class="form-field">
+
+          <label for="customCategory">
+            Category
+          </label>
+
+          <select id="customCategory">
+
+            <option value="Civil Procedure">
+              Civil Procedure
+            </option>
+
+            <option value="Criminal Procedure">
+              Criminal Procedure
+            </option>
+
+            <option value="Affidavit / Oath">
+              Affidavit / Oath
+            </option>
+
+            <option value="Court Judgment">
+              Court Judgment
+            </option>
+
+          </select>
+
+        </div>
+
+
+        <div class="form-field">
+
+          <label for="customText">
+            Kruti Dev ASCII Content (Preview renders in Kruti Dev)
+          </label>
+
+          <textarea
+            id="customText"
+            class="kruti-text custom-textarea"
+            rows="6"
+            required
+            placeholder="Paste raw Kruti Dev ASCII string here..."
+          ></textarea>
+
+        </div>
+
+
+        <div class="modal-footer">
+
+          <button
+            type="button"
+            class="btn btn-secondary"
+            id="cancelCustomPassageBtn"
+          >
+            Cancel
+          </button>
+
+          <button
+            type="submit"
+            class="btn btn-primary"
+          >
+            Save Passage
+          </button>
+
+        </div>
+
+      </form>
+
+    </div>
+  </div>
+
+
+  <!-- Main Typing Test JavaScript -->
+  <script src="script.js"></script>
+
+</body>
+</html>
