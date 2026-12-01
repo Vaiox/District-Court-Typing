@@ -811,23 +811,81 @@ input[type="text"]:focus {
   font-weight: 600;
 }
 
-/* Alt-Code Table & Custom Passage Form */
+/* ==========================================================================
+   ALT-CODE CHEAT SHEET — SIDE-BY-SIDE SCROLLABLE TABLES
+   ========================================================================== */
+
+.alt-code-sections {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  gap: 1rem;
+  width: 100%;
+  align-items: start;
+}
+
+.alt-code-section {
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  border: 1px solid var(--border-color);
+  border-radius: 8px;
+  overflow: hidden;
+  background: #ffffff;
+}
+
+.alt-code-section-header {
+  padding: 0.75rem 0.9rem;
+  background: var(--bg-subtle);
+  border-bottom: 1px solid #e2e8f0;
+}
+
+.alt-code-section-header h3 {
+  font-size: 0.9rem;
+  font-weight: 700;
+  color: var(--text-main);
+}
+
+.alt-code-table-wrapper {
+  height: 55vh;
+  max-height: 520px;
+  min-height: 250px;
+  overflow-y: auto;
+  overflow-x: auto;
+  scrollbar-width: thin;
+}
+
 .alt-table {
   width: 100%;
+  min-width: 440px;
   border-collapse: collapse;
-  font-size: 0.85rem;
+  font-size: 0.82rem;
 }
 
 .alt-table th,
 .alt-table td {
-  padding: 0.55rem 0.7rem;
+  padding: 0.55rem 0.65rem;
   border-bottom: 1px solid #e2e8f0;
   text-align: left;
+  white-space: nowrap;
 }
 
 .alt-table th {
-  background: var(--bg-subtle);
-  font-weight: 600;
+  position: sticky;
+  top: 0;
+  z-index: 2;
+  background: #eaf0f8;
+  font-weight: 700;
+  color: var(--text-main);
+}
+
+.alt-table tbody tr:hover {
+  background: #f8fafc;
+}
+
+.alt-table td:first-child {
+  font-family: var(--active-kruti-font);
+  font-size: 22px;
+  color: var(--primary);
 }
 
 .kruti-sample {
@@ -837,24 +895,16 @@ input[type="text"]:focus {
   color: var(--primary);
 }
 
-.form-field {
-  display: flex;
-  flex-direction: column;
-  gap: 0.35rem;
-  margin-bottom: 0.95rem;
-}
+/* Stack tables only on narrow screens */
+@media (max-width: 760px) {
+  .alt-code-sections {
+    grid-template-columns: 1fr;
+  }
 
-.form-field label {
-  font-size: 0.82rem;
-  font-weight: 600;
-}
-
-.custom-textarea {
-  width: 100%;
-  padding: 0.75rem;
-  border: 1px solid var(--border-color);
-  border-radius: 6px;
-  resize: vertical;
+  .alt-code-table-wrapper {
+    height: 350px;
+    max-height: 350px;
+  }
 }
 
 /* ==========================================================================
