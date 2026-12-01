@@ -907,6 +907,11 @@ input[type="text"]:focus {
   }
 }
 
+.alt-table td:nth-child(4) {
+  font-family: 'KrutiDev055', sans-serif;
+  white-space: nowrap;
+}
+
 /* ==========================================================================
    KRUTI DEV 055 VISUAL KEYBOARD
    ========================================================================== */
