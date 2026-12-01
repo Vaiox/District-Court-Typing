@@ -907,9 +907,10 @@ input[type="text"]:focus {
   }
 }
 
-.alt-table td:nth-child(4) {
-  font-family: 'KrutiDev055', sans-serif;
-  white-space: nowrap;
+.alt-table td.kruti-sample,
+.alt-table td.alt-code-example {
+  font-family: 'KrutiDev055', sans-serif !important;
+  font-weight: normal;
 }
 
 /* ==========================================================================
